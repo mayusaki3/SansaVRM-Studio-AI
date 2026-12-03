@@ -1,0 +1,26 @@
+{
+  "id": "license-baseline",
+  "version": "0.1.0",
+  "status": "draft",
+  "sources": [
+    {
+      "id": "LIC-009",
+      "url": "https://creativecommons.org/licenses/by-nc-nd/4.0/legalcode.en",
+      "version": "4.0",
+      "language": "en",
+      "sha256": null
+    },
+    {
+      "id": "LIC-005",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0/legalcode.en",
+      "version": "4.0",
+      "language": "en",
+      "sha256": null
+    }
+  ],
+  "cases": "cases.json",
+  "expected": "expected.json",
+  "prompt": "prompt.md",
+  "source_snapshot_status": "pending",
+  "expected_review": "AI clause review only; independent review pending"
+}

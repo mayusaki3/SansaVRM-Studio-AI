@@ -34,5 +34,11 @@
   "expected": "expected.json",
   "prompt": "prompt.md",
   "source_snapshot_status": "frozen_git_blob_verified",
-  "expected_review": "AI clause review only; independent review pending"
+  "expected_review": "AI clause review only; independent review pending",
+  "extraction": {
+    "cases": "extraction-cases.json",
+    "expected": "extraction-expected.json",
+    "prompt": "extraction-prompt.md",
+    "status": "draft"
+  }
 }

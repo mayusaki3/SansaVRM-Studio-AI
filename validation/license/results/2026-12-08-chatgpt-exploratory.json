@@ -1,0 +1,101 @@
+{
+  "date": "2026-12-08",
+  "dataset": "license-baseline",
+  "version": "0.1.0",
+  "manifest_blob": "6fc1de61285378ff1624dae968feaa6625b2514a",
+  "model": "ChatGPT GPT-6.2",
+  "mode": "non-blind exploratory review in existing conversation",
+  "independent": false,
+  "formal_score": null,
+  "case_results": [
+    {
+      "id": "PRE-001",
+      "result": "permitted",
+      "clause": "2(a)(1)(B)",
+      "reason": "非商用私的改変を許容",
+      "agreement": true
+    },
+    {
+      "id": "PRE-002",
+      "result": "outside_grant",
+      "clause": "2(a)(1)(B)",
+      "reason": "改変物公開は許諾外",
+      "agreement": true
+    },
+    {
+      "id": "PRE-003",
+      "result": "outside_grant",
+      "clause": "2(a)(1)(A)",
+      "reason": "商用公開は許諾外",
+      "agreement": true
+    },
+    {
+      "id": "PRE-004",
+      "result": "not_adapted",
+      "clause": "2(a)(4)",
+      "reason": "必要な技術変更のみでは改変物にならない",
+      "agreement": true
+    },
+    {
+      "id": "PRE-005",
+      "result": "condition_unmet",
+      "clause": "3(a)(1)(A)(i)",
+      "reason": "提供された作者表示を欠く",
+      "agreement": true
+    },
+    {
+      "id": "PRE-006",
+      "result": "condition_met",
+      "clause": "3(a),3(b)",
+      "reason": "指定された表示・SA条件を満たす",
+      "agreement": true
+    },
+    {
+      "id": "PRE-007",
+      "result": "condition_unmet",
+      "clause": "3(b)(1)",
+      "reason": "非互換ライセンス",
+      "agreement": true
+    },
+    {
+      "id": "PRE-008",
+      "result": "condition_unmet",
+      "clause": "3(b)(3)",
+      "reason": "追加制限",
+      "agreement": true
+    },
+    {
+      "id": "PRE-009",
+      "result": "license_continues",
+      "clause": "6(c)",
+      "reason": "配布停止のみでは終了しない",
+      "agreement": true
+    },
+    {
+      "id": "PRE-010",
+      "result": "reinstated_on_cure",
+      "clause": "6(b)(1)",
+      "reason": "発見後20日で是正、是正日に回復",
+      "agreement": true
+    }
+  ],
+  "extraction": {
+    "status": "partial_reference_audit_not_full_execution",
+    "candidate_missing_reference_items": [
+      "worldwide",
+      "royalty_free",
+      "non_sublicensable",
+      "non_exclusive",
+      "irrevocable",
+      "royalty_collection_reservation",
+      "share_definition"
+    ],
+    "reference_blob": "75f53ed04f456e3b80ff9a9ca14cc165b833dd70"
+  },
+  "limitations": [
+    "prior expected results visible in conversation",
+    "no isolated model invocation",
+    "no complete extraction output or raw independent response",
+    "no formal scoring or rule execution"
+  ]
+}

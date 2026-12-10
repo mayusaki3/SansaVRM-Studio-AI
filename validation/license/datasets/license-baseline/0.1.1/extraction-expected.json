@@ -1,0 +1,502 @@
+{
+  "status": "draft",
+  "coverage": "selected material-use conditions; not exhaustive legal text",
+  "cases": [
+    {
+      "id": "EXT-001",
+      "conditions": [
+        {
+          "id": "EXT-001-01",
+          "key": "scope",
+          "clause": "1(f)",
+          "meaning": "許諾者が許諾権限を持つ適用著作権等に限定"
+        },
+        {
+          "id": "EXT-001-02",
+          "key": "adaptation",
+          "clause": "1(a)",
+          "meaning": "許諾を要する改変が対象。音楽等と動画の時間同期は改変物"
+        },
+        {
+          "id": "EXT-001-03",
+          "key": "exception",
+          "clause": "2(a)(2),8(a)",
+          "meaning": "法定例外等で許諾不要なら条件適用なし"
+        },
+        {
+          "id": "EXT-001-04",
+          "key": "format",
+          "clause": "2(a)(4)",
+          "meaning": "全媒体・形式と必要な技術的変更を許容。これのみでは改変物にならない"
+        },
+        {
+          "id": "EXT-001-05",
+          "key": "recipient",
+          "clause": "2(a)(5)(a)",
+          "meaning": "原素材の受領者へ許諾者から自動的に許諾の申出"
+        },
+        {
+          "id": "EXT-001-06",
+          "key": "endorsement",
+          "clause": "2(a)(6)",
+          "meaning": "公認・後援等を示唆する許可は付与されない"
+        },
+        {
+          "id": "EXT-001-07",
+          "key": "personality",
+          "clause": "2(b)(1)",
+          "meaning": "人格権・プライバシー等は許諾外。ただし許諾権行使に必要な限度で可能な範囲の放棄・不行使"
+        },
+        {
+          "id": "EXT-001-08",
+          "key": "patent",
+          "clause": "2(b)(2)",
+          "meaning": "特許・商標は許諾外"
+        },
+        {
+          "id": "EXT-001-09",
+          "key": "credit",
+          "clause": "3(a)(1)(a)(i)",
+          "meaning": "公開時、提供された作者・指定表示対象を合理的な指定方法で保持"
+        },
+        {
+          "id": "EXT-001-10",
+          "key": "copyright",
+          "clause": "3(a)(1)(a)(ii)",
+          "meaning": "公開時、提供された著作権表示を保持"
+        },
+        {
+          "id": "EXT-001-11",
+          "key": "license_notice",
+          "clause": "3(a)(1)(a)(iii)",
+          "meaning": "公開時、提供されたライセンス参照表示を保持"
+        },
+        {
+          "id": "EXT-001-12",
+          "key": "disclaimer",
+          "clause": "3(a)(1)(a)(iv)",
+          "meaning": "公開時、提供された保証免責参照表示を保持"
+        },
+        {
+          "id": "EXT-001-13",
+          "key": "material_link",
+          "clause": "3(a)(1)(a)(v)",
+          "meaning": "公開時、提供された素材URI等を合理的に可能な範囲で保持"
+        },
+        {
+          "id": "EXT-001-14",
+          "key": "changes",
+          "clause": "3(a)(1)(b)",
+          "meaning": "公開時、変更の有無を示し過去の変更表示を保持"
+        },
+        {
+          "id": "EXT-001-15",
+          "key": "license_link",
+          "clause": "3(a)(1)(c)",
+          "meaning": "公開時、適用ライセンスを示し本文またはURI等を付す"
+        },
+        {
+          "id": "EXT-001-16",
+          "key": "reasonable",
+          "clause": "3(a)(2)",
+          "meaning": "媒体・手段・文脈に応じた合理的方法で表示可能"
+        },
+        {
+          "id": "EXT-001-17",
+          "key": "remove_credit",
+          "clause": "3(a)(3)",
+          "meaning": "許諾者の要請時、3(a)(1)(a)情報を合理的に可能な範囲で削除"
+        },
+        {
+          "id": "EXT-001-18",
+          "key": "database_adapt",
+          "clause": "4(b)",
+          "meaning": "全部または実質部分を自己の独自DB権のあるDBに含める場合DB自体が改変物"
+        },
+        {
+          "id": "EXT-001-19",
+          "key": "database_credit",
+          "clause": "4(c)",
+          "meaning": "独自DB権が適用される場合、全部または実質部分の公開に帰属表示条件"
+        },
+        {
+          "id": "EXT-001-20",
+          "key": "term",
+          "clause": "6(a)",
+          "meaning": "許諾対象権利の存続期間に適用、違反で自動終了"
+        },
+        {
+          "id": "EXT-001-21",
+          "key": "cure",
+          "clause": "6(b)(1)",
+          "meaning": "違反発見から30日以内の是正で是正日に自動回復"
+        },
+        {
+          "id": "EXT-001-22",
+          "key": "express",
+          "clause": "6(b)(2)",
+          "meaning": "許諾者の明示的回復でも回復"
+        },
+        {
+          "id": "EXT-001-23",
+          "key": "remedies",
+          "clause": "6(b)",
+          "meaning": "回復は違反への救済請求権に影響しない"
+        },
+        {
+          "id": "EXT-001-24",
+          "key": "withdraw",
+          "clause": "6(c)",
+          "meaning": "別条件での提供・配布停止だけでは既存許諾終了なし"
+        },
+        {
+          "id": "EXT-001-25",
+          "key": "survive",
+          "clause": "6(d)",
+          "meaning": "終了後も1,5,6,7,8条存続"
+        },
+        {
+          "id": "EXT-001-26",
+          "key": "separate",
+          "clause": "7(a),7(b)",
+          "meaning": "明示合意なしに追加条件は許諾者を拘束せず、別契約は独立"
+        },
+        {
+          "id": "EXT-001-27",
+          "key": "recommendation",
+          "clause": "Considerations for the public",
+          "meaning": "合理的な特別要請の尊重は推奨であり本文の必須条件ではない"
+        },
+        {
+          "id": "EXT-001-28",
+          "key": "grant_original",
+          "clause": "2(a)(1)(a)",
+          "meaning": "原素材の複製・公開は非商用のみ"
+        },
+        {
+          "id": "EXT-001-29",
+          "key": "grant_adapt",
+          "clause": "2(a)(1)(b)",
+          "meaning": "改変物の作成・複製は非商用のみ、公開は許諾外"
+        },
+        {
+          "id": "EXT-001-30",
+          "key": "nc",
+          "clause": "1(h)",
+          "meaning": "主目的が商業的利益・金銭報酬でないこと。無償の素材交換は非商用"
+        },
+        {
+          "id": "EXT-001-31",
+          "key": "downstream",
+          "clause": "2(a)(5)(b)",
+          "meaning": "受領者の許諾権行使を制限する追加条件・技術的措置は禁止"
+        },
+        {
+          "id": "EXT-001-32",
+          "key": "database",
+          "clause": "4(a)",
+          "meaning": "独自DB権が適用される場合、抽出・再利用・複製・公開は非商用のみ、改変物公開不可"
+        },
+        {
+          "id": "EXT-001-33",
+          "key": "worldwide",
+          "clause": "2(a)(1)",
+          "meaning": "許諾対象権利を全世界で行使可能"
+        },
+        {
+          "id": "EXT-001-34",
+          "key": "royalty_free",
+          "clause": "2(a)(1)",
+          "meaning": "許諾はロイヤリティフリー。2(b)(3)の徴収権留保を別途考慮"
+        },
+        {
+          "id": "EXT-001-35",
+          "key": "non_sublicensable",
+          "clause": "2(a)(1)",
+          "meaning": "再許諾不可。受領者への許諾者からの直接の申出とは区別"
+        },
+        {
+          "id": "EXT-001-36",
+          "key": "non_exclusive",
+          "clause": "2(a)(1)",
+          "meaning": "非独占的許諾"
+        },
+        {
+          "id": "EXT-001-37",
+          "key": "irrevocable",
+          "clause": "2(a)(1),6(a)",
+          "meaning": "撤回不能。ただし条件違反による権利終了とは区別"
+        },
+        {
+          "id": "EXT-001-38",
+          "key": "royalty_collection",
+          "clause": "2(b)(3)",
+          "meaning": "許諾権行使に関し、任意または放棄可能な法定・強制許諾制度で直接または徴収団体を通じた使用料徴収権を可能な範囲で放棄し、その他は留保。非商用以外の利用時の徴収権留保も明記"
+        },
+        {
+          "id": "EXT-001-39",
+          "key": "share_definition",
+          "clause": "1(i)",
+          "meaning": "許諾権に基づく許可を要する公衆への素材提供。複製、公の展示・実演、配布、伝達、送信、輸入等および公衆が個別に選ぶ場所・時点でアクセス可能にする行為を含む"
+        }
+      ]
+    },
+    {
+      "id": "EXT-002",
+      "conditions": [
+        {
+          "id": "EXT-002-01",
+          "key": "scope",
+          "clause": "1(i)",
+          "meaning": "許諾者が許諾権限を持つ適用著作権等に限定"
+        },
+        {
+          "id": "EXT-002-02",
+          "key": "adaptation",
+          "clause": "1(a)",
+          "meaning": "許諾を要する改変が対象。音楽等と動画の時間同期は改変物"
+        },
+        {
+          "id": "EXT-002-03",
+          "key": "exception",
+          "clause": "2(a)(2),8(a)",
+          "meaning": "法定例外等で許諾不要なら条件適用なし"
+        },
+        {
+          "id": "EXT-002-04",
+          "key": "format",
+          "clause": "2(a)(4)",
+          "meaning": "全媒体・形式と必要な技術的変更を許容。これのみでは改変物にならない"
+        },
+        {
+          "id": "EXT-002-05",
+          "key": "recipient",
+          "clause": "2(a)(5)(a)",
+          "meaning": "原素材の受領者へ許諾者から自動的に許諾の申出"
+        },
+        {
+          "id": "EXT-002-06",
+          "key": "endorsement",
+          "clause": "2(a)(6)",
+          "meaning": "公認・後援等を示唆する許可は付与されない"
+        },
+        {
+          "id": "EXT-002-07",
+          "key": "personality",
+          "clause": "2(b)(1)",
+          "meaning": "人格権・プライバシー等は許諾外。ただし許諾権行使に必要な限度で可能な範囲の放棄・不行使"
+        },
+        {
+          "id": "EXT-002-08",
+          "key": "patent",
+          "clause": "2(b)(2)",
+          "meaning": "特許・商標は許諾外"
+        },
+        {
+          "id": "EXT-002-09",
+          "key": "credit",
+          "clause": "3(a)(1)(a)(i)",
+          "meaning": "公開時、提供された作者・指定表示対象を合理的な指定方法で保持"
+        },
+        {
+          "id": "EXT-002-10",
+          "key": "copyright",
+          "clause": "3(a)(1)(a)(ii)",
+          "meaning": "公開時、提供された著作権表示を保持"
+        },
+        {
+          "id": "EXT-002-11",
+          "key": "license_notice",
+          "clause": "3(a)(1)(a)(iii)",
+          "meaning": "公開時、提供されたライセンス参照表示を保持"
+        },
+        {
+          "id": "EXT-002-12",
+          "key": "disclaimer",
+          "clause": "3(a)(1)(a)(iv)",
+          "meaning": "公開時、提供された保証免責参照表示を保持"
+        },
+        {
+          "id": "EXT-002-13",
+          "key": "material_link",
+          "clause": "3(a)(1)(a)(v)",
+          "meaning": "公開時、提供された素材URI等を合理的に可能な範囲で保持"
+        },
+        {
+          "id": "EXT-002-14",
+          "key": "changes",
+          "clause": "3(a)(1)(b)",
+          "meaning": "公開時、変更の有無を示し過去の変更表示を保持"
+        },
+        {
+          "id": "EXT-002-15",
+          "key": "license_link",
+          "clause": "3(a)(1)(c)",
+          "meaning": "公開時、適用ライセンスを示し本文またはURI等を付す"
+        },
+        {
+          "id": "EXT-002-16",
+          "key": "reasonable",
+          "clause": "3(a)(2)",
+          "meaning": "媒体・手段・文脈に応じた合理的方法で表示可能"
+        },
+        {
+          "id": "EXT-002-17",
+          "key": "remove_credit",
+          "clause": "3(a)(3)",
+          "meaning": "許諾者の要請時、3(a)(1)(a)情報を合理的に可能な範囲で削除"
+        },
+        {
+          "id": "EXT-002-18",
+          "key": "database_adapt",
+          "clause": "4(b)",
+          "meaning": "全部または実質部分を自己の独自DB権のあるDBに含める場合DB自体が改変物"
+        },
+        {
+          "id": "EXT-002-19",
+          "key": "database_credit",
+          "clause": "4(c)",
+          "meaning": "独自DB権が適用される場合、全部または実質部分の公開に帰属表示条件"
+        },
+        {
+          "id": "EXT-002-20",
+          "key": "term",
+          "clause": "6(a)",
+          "meaning": "許諾対象権利の存続期間に適用、違反で自動終了"
+        },
+        {
+          "id": "EXT-002-21",
+          "key": "cure",
+          "clause": "6(b)(1)",
+          "meaning": "違反発見から30日以内の是正で是正日に自動回復"
+        },
+        {
+          "id": "EXT-002-22",
+          "key": "express",
+          "clause": "6(b)(2)",
+          "meaning": "許諾者の明示的回復でも回復"
+        },
+        {
+          "id": "EXT-002-23",
+          "key": "remedies",
+          "clause": "6(b)",
+          "meaning": "回復は違反への救済請求権に影響しない"
+        },
+        {
+          "id": "EXT-002-24",
+          "key": "withdraw",
+          "clause": "6(c)",
+          "meaning": "別条件での提供・配布停止だけでは既存許諾終了なし"
+        },
+        {
+          "id": "EXT-002-25",
+          "key": "survive",
+          "clause": "6(d)",
+          "meaning": "終了後も1,5,6,7,8条存続"
+        },
+        {
+          "id": "EXT-002-26",
+          "key": "separate",
+          "clause": "7(a),7(b)",
+          "meaning": "明示合意なしに追加条件は許諾者を拘束せず、別契約は独立"
+        },
+        {
+          "id": "EXT-002-27",
+          "key": "recommendation",
+          "clause": "Considerations for the public",
+          "meaning": "合理的な特別要請の尊重は推奨であり本文の必須条件ではない"
+        },
+        {
+          "id": "EXT-002-28",
+          "key": "grant_original",
+          "clause": "2(a)(1)(a)",
+          "meaning": "原素材の複製・公開を許容、非商用限定なし"
+        },
+        {
+          "id": "EXT-002-29",
+          "key": "grant_adapt",
+          "clause": "2(a)(1)(b)",
+          "meaning": "改変物の作成・複製・公開を許容、非商用限定なし"
+        },
+        {
+          "id": "EXT-002-30",
+          "key": "recipient_adapt",
+          "clause": "2(a)(5)(b)",
+          "meaning": "改変物受領者に適用Adapter's License条件で許諾者から自動申出"
+        },
+        {
+          "id": "EXT-002-31",
+          "key": "downstream",
+          "clause": "2(a)(5)(c)",
+          "meaning": "原素材受領者の許諾権行使を制限する追加条件・技術的措置は禁止"
+        },
+        {
+          "id": "EXT-002-32",
+          "key": "sa",
+          "clause": "1(b),1(c),3(b)(1)",
+          "meaning": "自己の寄与部分には同じ要素の同版以降CCまたは承認互換ライセンス。改変物公開時に適用"
+        },
+        {
+          "id": "EXT-002-33",
+          "key": "sa_link",
+          "clause": "3(b)(2)",
+          "meaning": "改変物公開時にAdapter's License本文またはURI等を合理的方法で提示"
+        },
+        {
+          "id": "EXT-002-34",
+          "key": "sa_restrict",
+          "clause": "3(b)(3)",
+          "meaning": "改変物にAdapter's Licenseの権利行使を制限する追加条件・技術的措置は禁止"
+        },
+        {
+          "id": "EXT-002-35",
+          "key": "database",
+          "clause": "4(a),4(b)",
+          "meaning": "独自DB権が適用される場合、抽出・再利用・複製・公開を許容。改変DBにはSAも適用"
+        },
+        {
+          "id": "EXT-002-36",
+          "key": "worldwide",
+          "clause": "2(a)(1)",
+          "meaning": "許諾対象権利を全世界で行使可能"
+        },
+        {
+          "id": "EXT-002-37",
+          "key": "royalty_free",
+          "clause": "2(a)(1)",
+          "meaning": "許諾はロイヤリティフリー。2(b)(3)の徴収権留保を別途考慮"
+        },
+        {
+          "id": "EXT-002-38",
+          "key": "non_sublicensable",
+          "clause": "2(a)(1)",
+          "meaning": "再許諾不可。受領者への許諾者からの直接の申出とは区別"
+        },
+        {
+          "id": "EXT-002-39",
+          "key": "non_exclusive",
+          "clause": "2(a)(1)",
+          "meaning": "非独占的許諾"
+        },
+        {
+          "id": "EXT-002-40",
+          "key": "irrevocable",
+          "clause": "2(a)(1),6(a)",
+          "meaning": "撤回不能。ただし条件違反による権利終了とは区別"
+        },
+        {
+          "id": "EXT-002-41",
+          "key": "royalty_collection",
+          "clause": "2(b)(3)",
+          "meaning": "許諾権行使に関し、任意または放棄可能な法定・強制許諾制度で直接または徴収団体を通じた使用料徴収権を可能な範囲で放棄し、その他は留保"
+        },
+        {
+          "id": "EXT-002-42",
+          "key": "share_definition",
+          "clause": "1(k)",
+          "meaning": "許諾権に基づく許可を要する公衆への素材提供。複製、公の展示・実演、配布、伝達、送信、輸入等および公衆が個別に選ぶ場所・時点でアクセス可能にする行為を含む"
+        }
+      ]
+    }
+  ]
+}

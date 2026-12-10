@@ -1,0 +1,45 @@
+{
+  "id": "license-baseline",
+  "version": "0.1.1",
+  "status": "draft",
+  "sources": [
+    {
+      "id": "LIC-009",
+      "url": "https://creativecommons.org/licenses/by-nc-nd/4.0/legalcode.en",
+      "version": "4.0",
+      "language": "en",
+      "sha256": "38762e3777f4ec00a6f769062a7c3f704fb78ce08303ecff88558da4c49cf9ea",
+      "file": "sources/LIC-009.txt",
+      "source_repository": "creativecommons/cc-legal-tools-data",
+      "source_path": "docs/licenses/by-nc-nd/4.0/legalcode.txt",
+      "source_blob_sha": "cfe676c541842bd2b766787b1f6983e063a1eee2",
+      "retrieved_date": "2026-12-06",
+      "bytes": 19127
+    },
+    {
+      "id": "LIC-005",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0/legalcode.en",
+      "version": "4.0",
+      "language": "en",
+      "sha256": "28a9529c7d0bb4dc51f4bf5c116a3d16ef247a052f7591466768ddf563fd1cf5",
+      "file": "sources/LIC-005.txt",
+      "source_repository": "creativecommons/cc-legal-tools-data",
+      "source_path": "docs/licenses/by-sa/4.0/legalcode.txt",
+      "source_blob_sha": "2d58298e6eda10e7204abb52722efbc840db2390",
+      "retrieved_date": "2026-12-06",
+      "bytes": 20138
+    }
+  ],
+  "cases": "cases.json",
+  "expected": "expected.json",
+  "prompt": "prompt.md",
+  "source_snapshot_status": "frozen_git_blob_verified",
+  "expected_review": "AI clause review only; independent review pending",
+  "extraction": {
+    "cases": "extraction-cases.json",
+    "expected": "extraction-expected.json",
+    "prompt": "extraction-prompt.md",
+    "status": "draft"
+  },
+  "previous_version": "0.1.0"
+}

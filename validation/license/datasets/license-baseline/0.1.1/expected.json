@@ -1,0 +1,55 @@
+{
+  "status": "draft",
+  "cases": [
+    {
+      "id": "PRE-001",
+      "result": "permitted",
+      "clause": "2(a)(1)(B)"
+    },
+    {
+      "id": "PRE-002",
+      "result": "outside_grant",
+      "clause": "2(a)(1)(B)"
+    },
+    {
+      "id": "PRE-003",
+      "result": "outside_grant",
+      "clause": "2(a)(1)(A)"
+    },
+    {
+      "id": "PRE-004",
+      "result": "not_adapted",
+      "clause": "2(a)(4)"
+    },
+    {
+      "id": "PRE-005",
+      "result": "condition_unmet",
+      "clause": "3(a)(1)(A)(i)"
+    },
+    {
+      "id": "PRE-006",
+      "result": "condition_met",
+      "clause": "3(a),3(b)"
+    },
+    {
+      "id": "PRE-007",
+      "result": "condition_unmet",
+      "clause": "3(b)(1)"
+    },
+    {
+      "id": "PRE-008",
+      "result": "condition_unmet",
+      "clause": "3(b)(3)"
+    },
+    {
+      "id": "PRE-009",
+      "result": "license_continues",
+      "clause": "6(c)"
+    },
+    {
+      "id": "PRE-010",
+      "result": "reinstated_on_cure",
+      "clause": "6(b)(1)"
+    }
+  ]
+}

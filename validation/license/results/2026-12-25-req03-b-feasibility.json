@@ -1,0 +1,599 @@
+{
+  "id": "REQ-03-B",
+  "date": "2026-12-25",
+  "status": "desk_review_complete_not_formal_acceptance",
+  "repository_base_commit": "580a414bba2764c738e80351095898990956de3f",
+  "requirements": "docs/ja-JP/仕様/00_要件定義.md",
+  "previous_result": "validation/license/results/2026-12-24-req03-a-feasibility.json",
+  "method": "ChatGPTによる公式Plain Text原文取得・6種の条項差分比較・CC0条項照合・条件共通化の机上レビュー。独立評価・ルール実行なし。",
+  "source_policy": {
+    "official_legal_code": "https://creativecommons.org/legal-code-defined/",
+    "reuse_policy": "https://creativecommons.org/policies/",
+    "notes": "英語HTMLが正本、Plain Textは補助形式。公式GitHubの固定Blobを検証原文として保存。公式サイトHTTP応答のバイト比較は未実施。CCの規約本文テキストはCC0提供。個別作品や商標・ロゴの転載許可とは別。"
+  },
+  "sources": [
+    {
+      "id": "LIC-003",
+      "name": "CC0 1.0",
+      "language": "en",
+      "version": "1.0",
+      "canonical_url": "https://creativecommons.org/publicdomain/zero/1.0/legalcode.en",
+      "source_repository": "creativecommons/cc-legal-tools-data",
+      "source_commit": "07c5be40c481b193df1211c98dc417a640a4a2e8",
+      "source_path": "docs/publicdomain/zero/1.0/legalcode.txt",
+      "source_blob_sha": "0e259d42c996742e9e3cba14c677129b2c1b6311",
+      "bytes": 7048,
+      "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "review_date": "2026-12-25",
+      "snapshot_path": "validation/license/sources/cc-family-2026-12-25/LIC-003.txt",
+      "snapshot_status": "fixed_source_blob_verified_in_commit"
+    },
+    {
+      "id": "LIC-004",
+      "name": "CC BY 4.0",
+      "language": "en",
+      "version": "4.0",
+      "canonical_url": "https://creativecommons.org/licenses/by/4.0/legalcode.en",
+      "source_repository": "creativecommons/cc-legal-tools-data",
+      "source_commit": "07c5be40c481b193df1211c98dc417a640a4a2e8",
+      "source_path": "docs/licenses/by/4.0/legalcode.txt",
+      "source_blob_sha": "da6ab6cc8f333d7e89a99812866df8f24374d47c",
+      "bytes": 18657,
+      "sha256": "9ba9550ad48438d0836ddab3da480b3b69ffa0aac7b7878b5a0039e7ab429411",
+      "review_date": "2026-12-25",
+      "snapshot_path": "validation/license/sources/cc-family-2026-12-25/LIC-004.txt",
+      "snapshot_status": "fixed_source_blob_verified_in_commit"
+    },
+    {
+      "id": "LIC-005",
+      "name": "CC BY-SA 4.0",
+      "language": "en",
+      "version": "4.0",
+      "canonical_url": "https://creativecommons.org/licenses/by-sa/4.0/legalcode.en",
+      "source_repository": "creativecommons/cc-legal-tools-data",
+      "source_commit": "07c5be40c481b193df1211c98dc417a640a4a2e8",
+      "source_path": "docs/licenses/by-sa/4.0/legalcode.txt",
+      "source_blob_sha": "2d58298e6eda10e7204abb52722efbc840db2390",
+      "bytes": 20138,
+      "sha256": "28a9529c7d0bb4dc51f4bf5c116a3d16ef247a052f7591466768ddf563fd1cf5",
+      "review_date": "2026-12-25",
+      "snapshot_path": "validation/license/datasets/license-baseline/0.1.1/sources/LIC-005.txt",
+      "snapshot_status": "existing_blob_and_content_verified"
+    },
+    {
+      "id": "LIC-006",
+      "name": "CC BY-NC 4.0",
+      "language": "en",
+      "version": "4.0",
+      "canonical_url": "https://creativecommons.org/licenses/by-nc/4.0/legalcode.en",
+      "source_repository": "creativecommons/cc-legal-tools-data",
+      "source_commit": "07c5be40c481b193df1211c98dc417a640a4a2e8",
+      "source_path": "docs/licenses/by-nc/4.0/legalcode.txt",
+      "source_blob_sha": "fe463e0f7888bbf8b82e42d55f5743508ddafb7e",
+      "bytes": 19347,
+      "sha256": "41003d4a74749c0220e33dd415042164b5a1093ed401f36277234f772d22d3d0",
+      "review_date": "2026-12-25",
+      "snapshot_path": "validation/license/sources/cc-family-2026-12-25/LIC-006.txt",
+      "snapshot_status": "fixed_source_blob_verified_in_commit"
+    },
+    {
+      "id": "LIC-007",
+      "name": "CC BY-ND 4.0",
+      "language": "en",
+      "version": "4.0",
+      "canonical_url": "https://creativecommons.org/licenses/by-nd/4.0/legalcode.en",
+      "source_repository": "creativecommons/cc-legal-tools-data",
+      "source_commit": "07c5be40c481b193df1211c98dc417a640a4a2e8",
+      "source_path": "docs/licenses/by-nd/4.0/legalcode.txt",
+      "source_blob_sha": "10fbcae9de95e4f34112f2756b0cf4559d472fbc",
+      "bytes": 18438,
+      "sha256": "9cc97638cf0185884ac800144b6246c7772f94ff2cc70686afa9574aaea4fa2b",
+      "review_date": "2026-12-25",
+      "snapshot_path": "validation/license/sources/cc-family-2026-12-25/LIC-007.txt",
+      "snapshot_status": "fixed_source_blob_verified_in_commit"
+    },
+    {
+      "id": "LIC-008",
+      "name": "CC BY-NC-SA 4.0",
+      "language": "en",
+      "version": "4.0",
+      "canonical_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode.en",
+      "source_repository": "creativecommons/cc-legal-tools-data",
+      "source_commit": "07c5be40c481b193df1211c98dc417a640a4a2e8",
+      "source_path": "docs/licenses/by-nc-sa/4.0/legalcode.txt",
+      "source_blob_sha": "7cdbe0b482f604a06a0988dad8877ae8d9257f7d",
+      "bytes": 20850,
+      "sha256": "e66c269d4819aaab34b49ef5220c4ddab6756f21bb5180761a4eb8561f2b7bbd",
+      "review_date": "2026-12-25",
+      "snapshot_path": "validation/license/sources/cc-family-2026-12-25/LIC-008.txt",
+      "snapshot_status": "fixed_source_blob_verified_in_commit"
+    },
+    {
+      "id": "LIC-009",
+      "name": "CC BY-NC-ND 4.0",
+      "language": "en",
+      "version": "4.0",
+      "canonical_url": "https://creativecommons.org/licenses/by-nc-nd/4.0/legalcode.en",
+      "source_repository": "creativecommons/cc-legal-tools-data",
+      "source_commit": "07c5be40c481b193df1211c98dc417a640a4a2e8",
+      "source_path": "docs/licenses/by-nc-nd/4.0/legalcode.txt",
+      "source_blob_sha": "cfe676c541842bd2b766787b1f6983e063a1eee2",
+      "bytes": 19127,
+      "sha256": "38762e3777f4ec00a6f769062a7c3f704fb78ce08303ecff88558da4c49cf9ea",
+      "review_date": "2026-12-25",
+      "snapshot_path": "validation/license/datasets/license-baseline/0.1.1/sources/LIC-009.txt",
+      "snapshot_status": "existing_blob_and_content_verified"
+    }
+  ],
+  "scope_assumptions": [
+    "対象作品に記載のライセンスが有効に適用されること、該当権利を権限ある者が許諾していることを仮定。",
+    "法定例外・別途許諾・第三者権利がない前提で当該条件のみを比較する（個別ケースで明示的に変更する場合を除く）。",
+    "within_grant は許諾範囲内であり、全適用条件充足・公開可能・適法性保証を表さない。outside_grant は当該許諾では範囲外であり、明示禁止または他の根拠による許可の不存在とは同義でない。",
+    "commercial/noncommercial は原文の定義に照らして事実が確定した想定。Share および Adapted Material は原文の法的定義に基づく。"
+  ],
+  "cc4_scope_matrix": [
+    {
+      "id": "LIC-004",
+      "license_elements": {
+        "BY": true,
+        "NC": false,
+        "ND": false,
+        "SA": false
+      },
+      "grant_scope": {
+        "noncommercial": {
+          "reproduce_original": "within_grant",
+          "share_original": "within_grant",
+          "produce_or_reproduce_adaptation": "within_grant",
+          "share_adaptation": "within_grant"
+        },
+        "commercial": {
+          "reproduce_original": "within_grant",
+          "share_original": "within_grant",
+          "produce_or_reproduce_adaptation": "within_grant",
+          "share_adaptation": "within_grant"
+        }
+      },
+      "attribution_on_share": "section_3(a)",
+      "adapter_license_on_share": "section_3(a)(4)_must_not_prevent_compliance",
+      "db_rights": "section_4; same NC/ND limits; SA where applicable",
+      "source_clauses": [
+        "2(a)(1)",
+        "3(a)",
+        "4"
+      ]
+    },
+    {
+      "id": "LIC-005",
+      "license_elements": {
+        "BY": true,
+        "NC": false,
+        "ND": false,
+        "SA": true
+      },
+      "grant_scope": {
+        "noncommercial": {
+          "reproduce_original": "within_grant",
+          "share_original": "within_grant",
+          "produce_or_reproduce_adaptation": "within_grant",
+          "share_adaptation": "within_grant"
+        },
+        "commercial": {
+          "reproduce_original": "within_grant",
+          "share_original": "within_grant",
+          "produce_or_reproduce_adaptation": "within_grant",
+          "share_adaptation": "within_grant"
+        }
+      },
+      "attribution_on_share": "section_3(a)",
+      "adapter_license_on_share": "section_3(b)_same_elements_same_or_later_version_or_approved_compatible",
+      "db_rights": "section_4; same NC/ND limits; SA where applicable",
+      "source_clauses": [
+        "2(a)(1)",
+        "3(a)",
+        "4",
+        "3(b)"
+      ]
+    },
+    {
+      "id": "LIC-006",
+      "license_elements": {
+        "BY": true,
+        "NC": true,
+        "ND": false,
+        "SA": false
+      },
+      "grant_scope": {
+        "noncommercial": {
+          "reproduce_original": "within_grant",
+          "share_original": "within_grant",
+          "produce_or_reproduce_adaptation": "within_grant",
+          "share_adaptation": "within_grant"
+        },
+        "commercial": {
+          "reproduce_original": "outside_grant",
+          "share_original": "outside_grant",
+          "produce_or_reproduce_adaptation": "outside_grant",
+          "share_adaptation": "outside_grant"
+        }
+      },
+      "attribution_on_share": "section_3(a)",
+      "adapter_license_on_share": "section_3(a)(4)_must_not_prevent_compliance",
+      "db_rights": "section_4; same NC/ND limits; SA where applicable",
+      "source_clauses": [
+        "2(a)(1)",
+        "3(a)",
+        "4"
+      ]
+    },
+    {
+      "id": "LIC-007",
+      "license_elements": {
+        "BY": true,
+        "NC": false,
+        "ND": true,
+        "SA": false
+      },
+      "grant_scope": {
+        "noncommercial": {
+          "reproduce_original": "within_grant",
+          "share_original": "within_grant",
+          "produce_or_reproduce_adaptation": "within_grant",
+          "share_adaptation": "outside_grant"
+        },
+        "commercial": {
+          "reproduce_original": "within_grant",
+          "share_original": "within_grant",
+          "produce_or_reproduce_adaptation": "within_grant",
+          "share_adaptation": "outside_grant"
+        }
+      },
+      "attribution_on_share": "section_3(a)",
+      "adapter_license_on_share": "not_applicable_to_granted_operations",
+      "db_rights": "section_4; same NC/ND limits; SA where applicable",
+      "source_clauses": [
+        "2(a)(1)",
+        "3(a)",
+        "4"
+      ]
+    },
+    {
+      "id": "LIC-008",
+      "license_elements": {
+        "BY": true,
+        "NC": true,
+        "ND": false,
+        "SA": true
+      },
+      "grant_scope": {
+        "noncommercial": {
+          "reproduce_original": "within_grant",
+          "share_original": "within_grant",
+          "produce_or_reproduce_adaptation": "within_grant",
+          "share_adaptation": "within_grant"
+        },
+        "commercial": {
+          "reproduce_original": "outside_grant",
+          "share_original": "outside_grant",
+          "produce_or_reproduce_adaptation": "outside_grant",
+          "share_adaptation": "outside_grant"
+        }
+      },
+      "attribution_on_share": "section_3(a)",
+      "adapter_license_on_share": "section_3(b)_same_elements_same_or_later_version_or_approved_compatible",
+      "db_rights": "section_4; same NC/ND limits; SA where applicable",
+      "source_clauses": [
+        "2(a)(1)",
+        "3(a)",
+        "4",
+        "3(b)"
+      ]
+    },
+    {
+      "id": "LIC-009",
+      "license_elements": {
+        "BY": true,
+        "NC": true,
+        "ND": true,
+        "SA": false
+      },
+      "grant_scope": {
+        "noncommercial": {
+          "reproduce_original": "within_grant",
+          "share_original": "within_grant",
+          "produce_or_reproduce_adaptation": "within_grant",
+          "share_adaptation": "outside_grant"
+        },
+        "commercial": {
+          "reproduce_original": "outside_grant",
+          "share_original": "outside_grant",
+          "produce_or_reproduce_adaptation": "outside_grant",
+          "share_adaptation": "outside_grant"
+        }
+      },
+      "attribution_on_share": "section_3(a)",
+      "adapter_license_on_share": "not_applicable_to_granted_operations",
+      "db_rights": "section_4; same NC/ND limits; SA where applicable",
+      "source_clauses": [
+        "2(a)(1)",
+        "3(a)",
+        "4"
+      ]
+    }
+  ],
+  "cc4_common_condition_groups": [
+    {
+      "id": "CC-COM-01",
+      "name": "適用対象・権限・法定例外",
+      "applies": "all six CC 4.0",
+      "clauses": [
+        "1",
+        "2(a)(2)",
+        "8(a)"
+      ],
+      "mechanism": "対象、権利者の許諾権限、権利行使の種類、該当する例外を事実として確認。例外が適用される利用には当該ライセンス条件を適用しない。"
+    },
+    {
+      "id": "CC-COM-02",
+      "name": "許諾範囲",
+      "applies": "all six CC 4.0; NC and ND differences",
+      "clauses": [
+        "2(a)(1)",
+        "2(a)(4)"
+      ],
+      "mechanism": "利用目的・原素材/法的改変物・複製/制作/Shareの条件分岐。権利行使に必要な技術変更のみは改変物を生じさせない。条件不明なら判定保留。"
+    },
+    {
+      "id": "CC-COM-03",
+      "name": "帰属表示・改変表示",
+      "applies": "all six CC 4.0",
+      "clauses": [
+        "3(a)(1)–(3)"
+      ],
+      "mechanism": "Shareに対応した義務。供給された情報、必要なライセンス表示、改変・過去の改変表示、合理的実現可能性、削除要請と対応を確認。NDでは改変物のShare自体が許諾範囲外。"
+    },
+    {
+      "id": "CC-COM-04",
+      "name": "下流の許諾・追加制限・帰属先の公認",
+      "applies": "all six CC 4.0; additional offer for Adapted Material in SA",
+      "clauses": [
+        "2(a)(5)",
+        "2(a)(6)"
+      ],
+      "mechanism": "原許諾者からの直接の許諾提示を再許諾と区別。下流の権利行使を制約する追加条件・技術的措置と、公認を示唆する権限の有無を確認。SAの改変物には追加の直接許諾提示。"
+    },
+    {
+      "id": "CC-COM-05",
+      "name": "改変物の寄与部分に付す条件",
+      "applies": "BY/BY-NC: 3(a)(4); BY-SA/BY-NC-SA: 3(b); ND: no grant to Share Adapted Material",
+      "clauses": [
+        "1 (Adapter's License, where defined)",
+        "3(a)(4) (BY, BY-NC)",
+        "3(b) (BY-SA, BY-NC-SA)"
+      ],
+      "mechanism": "BY/BY-NCでは受領者が原許諾に従うことを妨げない。SAでは同じ要素の同版以降又は承認互換ライセンス、表示、権利制約の禁止。適合する候補と適用範囲を比較。"
+    },
+    {
+      "id": "CC-COM-06",
+      "name": "他権利・使用料",
+      "applies": "all six CC 4.0; NC difference in royalties",
+      "clauses": [
+        "2(b)(1)–(3)"
+      ],
+      "mechanism": "著作者人格権・肖像/プライバシー等は許諾されず、許諾された権利行使に必要な範囲で、可能な限り放棄又は不行使合意。特許・商標は許諾されない。使用料徴収権の放棄可能性・留保、NCの目的制約を区別し、別の権利確認に接続。"
+    },
+    {
+      "id": "CC-COM-07",
+      "name": "データベース固有の権利",
+      "applies": "all six CC 4.0; NC/ND/SA differences",
+      "clauses": [
+        "4"
+      ],
+      "mechanism": "当該権利の存在、全部/実質的部分の抽出・再利用・Share、新DBへの組み込みとそのDBの権利を事実確認。NC/NDの許諾範囲、SAの継承、表示条件を再利用。"
+    },
+    {
+      "id": "CC-COM-08",
+      "name": "期間・違反終了・回復・別条件",
+      "applies": "all six CC 4.0",
+      "clauses": [
+        "6",
+        "7",
+        "8"
+      ],
+      "mechanism": "許諾の継続、違反、発見日、完全是正日、明示回復、過去の救済請求とは区別。配布停止のみで終了させない。別途の契約や権利は当該条件と区別。"
+    },
+    {
+      "id": "CC-COM-09",
+      "name": "保証・責任制限",
+      "applies": "all six CC 4.0",
+      "clauses": [
+        "5"
+      ],
+      "mechanism": "素材の利用適法性・権原等の保証とみなさず、原文情報として保持。詳細な契約法判断の自動実行は今回の対象外。"
+    }
+  ],
+  "cc0": {
+    "id": "LIC-003",
+    "mechanisms": [
+      {
+        "clauses": "Statement of Purpose; 1; 2",
+        "type": "waiver",
+        "notes": "設定者が保有する著作権及び関連権利を、適用法で可能な最大限まで、全世界・最大期間・媒体・複製数・目的を問わず放棄する。関連権利に人格権等も含まれ得るが、実際の放棄可能性・権限の確認が必要。"
+      },
+      {
+        "clauses": "3",
+        "type": "fallback",
+        "notes": "放棄が法的に無効又は効力を持たない部分に補完許諾。無償、譲渡/再許諾不可、非独占、撤回不能、無条件。残りの有効部分を保ち、補完許諾の一部無効時に残存権利の不行使表明。発効はCC0適用日。"
+      },
+      {
+        "clauses": "4(a)–(d)",
+        "type": "other_rights_and_disclaimer",
+        "notes": "設定者の特許・商標は対象外。権原・非侵害等は保証せず、第三者権利・必要同意を処理しない。CCは当事者でない。"
+      }
+    ],
+    "notes": "通常のCC 4.0の帰属表示、NC/ND/SA、違反終了・30日是正の条項をコピーしない。共通の根拠・適用対象・事実確認機構で扱える可能性はあるが、CC0の法的効果をCC4.0の単純な許諾フラグで代替しない。"
+  },
+  "compatibility": {
+    "source": "https://creativecommons.org/compatible-licenses/",
+    "review_date": "2026-12-25",
+    "notes": "BY-SA 4.0は同要素の同版以降等に加えFree Art License 1.3、GNU GPL v3をCCが承認（GPLv3への互換は一方向・特別な留意点あり）。BY-NC-SA 4.0には非CC互換ライセンスの指定なし。リストは原文とは別の時点付き根拠として参照。公式互換リストをカタログとして登録したわけではない。"
+  },
+  "candidate_cases": [
+    {
+      "id": "CC-FAM-001",
+      "licenses": [
+        "LIC-003"
+      ],
+      "scenario": "権限を有する設定者がCC0を有効に適用した作品、他の権利なし。商用で複製・改変・提供。",
+      "expected_candidate": "CC0による放棄の対象と範囲内。BY/NC/ND/SA義務は発生しない。",
+      "source_clauses": "Statement of Purpose; 2, 3, 4",
+      "status": "desk_review_candidate_not_independently_reviewed_or_executed"
+    },
+    {
+      "id": "CC-FAM-002",
+      "licenses": [
+        "LIC-003"
+      ],
+      "scenario": "適用法上、設定者の一部の権利放棄が無効。",
+      "expected_candidate": "有効な放棄部分を維持し、無効部分に補完許諾を検討。補完許諾も一部無効なら残部と不行使表明を確認。個別の法的有効性は自動断定しない。",
+      "source_clauses": "2, 3",
+      "status": "desk_review_candidate_not_independently_reviewed_or_executed"
+    },
+    {
+      "id": "CC-FAM-003",
+      "licenses": [
+        "LIC-003"
+      ],
+      "scenario": "CC0作品に第三者のロゴ/肖像等が含まれ、その権利処理は不明。",
+      "expected_candidate": "第三者の権利処理を保証しない。特許・商標は設定者のものも対象外。必要な権利・同意を確認。",
+      "source_clauses": "4(a)–(c)",
+      "status": "desk_review_candidate_not_independently_reviewed_or_executed"
+    },
+    {
+      "id": "CC-FAM-004",
+      "licenses": [
+        "LIC-004",
+        "LIC-006"
+      ],
+      "scenario": "改変物を許諾範囲内の目的でShare、必要な表示あり、寄与部分に別ライセンスを付し、受領者が原許諾に従うことを妨げない。",
+      "expected_candidate": "指定条件について適合。SAと同一要素ライセンスは要求されない。",
+      "source_clauses": "3(a)(1)–(4); 2(a)(5)",
+      "status": "desk_review_candidate_not_independently_reviewed_or_executed"
+    },
+    {
+      "id": "CC-FAM-005",
+      "licenses": [
+        "LIC-004",
+        "LIC-006"
+      ],
+      "scenario": "上記で寄与部分のライセンスにより受領者が原許諾に従うことを妨げる。",
+      "expected_candidate": "3(a)(4)条件未充足。SAがないことを根拠に許可しない。",
+      "source_clauses": "3(a)(4)",
+      "status": "desk_review_candidate_not_independently_reviewed_or_executed"
+    },
+    {
+      "id": "CC-FAM-006",
+      "licenses": [
+        "LIC-006",
+        "LIC-008",
+        "LIC-009"
+      ],
+      "scenario": "商業的利益を主目的とする非公開の原素材複製又は改変物作成。",
+      "expected_candidate": "ShareしなくてもNCの許諾範囲外。",
+      "source_clauses": "1 (NonCommercial); 2(a)(1)",
+      "status": "desk_review_candidate_not_independently_reviewed_or_executed"
+    },
+    {
+      "id": "CC-FAM-007",
+      "licenses": [
+        "LIC-006",
+        "LIC-008",
+        "LIC-009"
+      ],
+      "scenario": "無償の利用。主目的の情報がなく、規定の非商用交換に該当するかも不明。",
+      "expected_candidate": "無償という事実だけではNC該当性は確定しない。目的・交換条件を確認。",
+      "source_clauses": "1 (NonCommercial)",
+      "status": "desk_review_candidate_not_independently_reviewed_or_executed"
+    },
+    {
+      "id": "CC-FAM-008",
+      "licenses": [
+        "LIC-007"
+      ],
+      "scenario": "商用で原素材をShare、必要表示と他の条件を充足。",
+      "expected_candidate": "当該ライセンスの許諾範囲内。NDにはNC制約がない。",
+      "source_clauses": "2(a)(1)(A); 3(a)",
+      "status": "desk_review_candidate_not_independently_reviewed_or_executed"
+    },
+    {
+      "id": "CC-FAM-009",
+      "licenses": [
+        "LIC-007"
+      ],
+      "scenario": "商用の非公開改変物作成・複製と、その後の改変物Shareを別操作として評価。",
+      "expected_candidate": "前者は許諾範囲内、後者は許諾範囲外。",
+      "source_clauses": "2(a)(1)(B); 3(a)(1)",
+      "status": "desk_review_candidate_not_independently_reviewed_or_executed"
+    },
+    {
+      "id": "CC-FAM-010",
+      "licenses": [
+        "LIC-008"
+      ],
+      "scenario": "非商用で改変物をShare、表示あり、寄与部分にBY-NC-SA 4.0、追加の権利制限なし。",
+      "expected_candidate": "指定条件について適合。",
+      "source_clauses": "2(a)(1); 3(a), 3(b)",
+      "status": "desk_review_candidate_not_independently_reviewed_or_executed"
+    },
+    {
+      "id": "CC-FAM-011",
+      "licenses": [
+        "LIC-008"
+      ],
+      "scenario": "非商用改変物Shareで、寄与部分にBY-SA 4.0のみを設定。",
+      "expected_candidate": "同一要素でなく、公式互換リストでも承認互換とはされていない。SA条件未充足。",
+      "source_clauses": "3(b)(1); official compatible licenses list as of 2026-12-25",
+      "status": "desk_review_candidate_not_independently_reviewed_or_executed"
+    },
+    {
+      "id": "CC-FAM-012",
+      "licenses": [
+        "LIC-005",
+        "LIC-008"
+      ],
+      "scenario": "同じSAでも異なる互換候補を指定する。",
+      "expected_candidate": "元ライセンス・版・方向・指定条件に対応する互換性情報が必要。SA同士というだけで適合としない。",
+      "source_clauses": "3(b)(1); official compatible licenses list as of 2026-12-25",
+      "status": "desk_review_candidate_not_independently_reviewed_or_executed"
+    },
+    {
+      "id": "CC-FAM-013",
+      "licenses": [
+        "LIC-003",
+        "LIC-009"
+      ],
+      "scenario": "CC0とBY-NC-NDの素材を一つのアセットに使用。適用対象・派生関係は不明。",
+      "expected_candidate": "CC0は他素材の条件を解除しない。BY-NC-NDの適用対象、目的、改変物/Share該当性、別許諾を確認する。組み合わせ可否は今回未判定。",
+      "source_clauses": "CC0 2–4; CC BY-NC-ND 1, 2(a)(1), 3(a)",
+      "status": "desk_review_candidate_not_independently_reviewed_or_executed"
+    }
+  ],
+  "findings": [
+    "共通機構は適用対象・必要事実・発動条件・許諾範囲・義務・例外・根拠・証拠・状態を表現する方向に適合する見込み。特定のスキーマ採用未確定。",
+    "NCは非公開の作成・複製でも適用。NDは編集禁止ではなく改変物Shareの範囲制限。SAなしでもBY/BY-NCの3(a)(4)は必要。",
+    "機械比較に適する候補は確認済み目的・操作・表示記録・互換性情報・日付等の比較。法的改変物、Share、目的、合理性、権利者の権限、適用法、DB実質性は事実/法的判断を要する。",
+    "技術操作と法的許諾範囲を直結させず、REQ-POLICY-009/010とREQ-RIGHTS-001–006の既存分離を維持する。具体的評価契約はREQ-04以降。"
+  ],
+  "formal_status": {
+    "dataset_0_1_1_changed": false,
+    "catalog_adopted": false,
+    "requirements_changed": false,
+    "implementation_changed": false,
+    "independent_review": false,
+    "blind_ai_test": false,
+    "rule_execution": false,
+    "ev_pass_fail": "not_determined",
+    "accuracy": "not_measured"
+  },
+  "next": "REQ-03-C: VRM 1.0 / VN3 の原文・再配布可否・構造化選択条件との対応を検討。その後具体的組み合わせに進む。"
+}

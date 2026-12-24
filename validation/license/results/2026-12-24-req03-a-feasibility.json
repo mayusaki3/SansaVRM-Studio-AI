@@ -1,0 +1,816 @@
+{
+  "id": "REQ-03-A",
+  "date": "2026-12-24",
+  "dataset": "license-baseline",
+  "version": "0.1.1",
+  "dataset_status": "draft",
+  "repository_commit": "4cc0253d7467ab984e324b620655e9c24c634ad2",
+  "manifest_blob": "a067a8eec4daf9fa5c7997c62803492a9194c7d6",
+  "case_blob": "273dc398eba9a9b3f296a4a3aa330ee58373ee3f",
+  "expected_blob": "ef24d27281c7b2a37bdbc390d2331f2e193afe15",
+  "extraction_cases_blob": "862459ae5f630d9052b79e72d21a65e0fc3ad7f4",
+  "extraction_expected_blob": "d25d7d39c4c89c76e11b88bb317dc6e22fb5b754",
+  "method": "non-blind source-based feasibility worksheet and dataset integrity checks; not independent model evaluation nor executed rule test",
+  "analyst": "ChatGPT (source and expected results visible)",
+  "independent": false,
+  "formal_score": null,
+  "integrity": {
+    "manifest_source_checks": [
+      {
+        "id": "LIC-009",
+        "bytes": 19127,
+        "sha256": "38762e3777f4ec00a6f769062a7c3f704fb78ce08303ecff88558da4c49cf9ea",
+        "git_blob": "cfe676c541842bd2b766787b1f6983e063a1eee2",
+        "size_and_hash_match": true,
+        "official_repository": "creativecommons/cc-legal-tools-data",
+        "official_blob_match": true,
+        "official_path": "docs/licenses/by-nc-nd/4.0/legalcode.txt"
+      },
+      {
+        "id": "LIC-005",
+        "bytes": 20138,
+        "sha256": "28a9529c7d0bb4dc51f4bf5c116a3d16ef247a052f7591466768ddf563fd1cf5",
+        "git_blob": "2d58298e6eda10e7204abb52722efbc840db2390",
+        "size_and_hash_match": true,
+        "official_repository": "creativecommons/cc-legal-tools-data",
+        "official_blob_match": true,
+        "official_path": "docs/licenses/by-sa/4.0/legalcode.txt"
+      }
+    ],
+    "pre_case_ids_match": true,
+    "extraction_case_ids_match": true,
+    "condition_ids_and_keys_unique_within_case": true
+  },
+  "case_review": [
+    {
+      "id": "PRE-001",
+      "actual_worksheet_result": "permitted",
+      "source_clause": "2(a)(1)(b)",
+      "necessary_inputs_examples": "非商用=true、改変物作成=true、Share=false",
+      "expected": "permitted",
+      "consistency": "agreement",
+      "notes": "許諾範囲について整合。私的改変を一律禁止にしない。"
+    },
+    {
+      "id": "PRE-002",
+      "actual_worksheet_result": "outside_grant",
+      "source_clause": "2(a)(1)(b),3(a)(1)",
+      "necessary_inputs_examples": "非商用=true、改変物=true、Share=true",
+      "expected": "outside_grant",
+      "consistency": "agreement",
+      "notes": "当該ライセンスの許諾範囲外。明示的な機能禁止と同一視しない。"
+    },
+    {
+      "id": "PRE-003",
+      "actual_worksheet_result": "outside_grant",
+      "source_clause": "1(h),2(a)(1)(a)",
+      "necessary_inputs_examples": "主目的が商業的利益=true、原素材=true、Share=true",
+      "expected": "outside_grant",
+      "consistency": "agreement",
+      "notes": "非商用限定の許諾範囲外。金銭の有無で代用しない。"
+    },
+    {
+      "id": "PRE-004",
+      "actual_worksheet_result": "not_adapted",
+      "source_clause": "2(a)(4)",
+      "necessary_inputs_examples": "許諾権行使に必要な技術変更のみ=true",
+      "expected": "not_adapted",
+      "consistency": "agreement",
+      "notes": "この変更だけでは改変物に該当しない。操作全体の許諾を示すものではない。"
+    },
+    {
+      "id": "PRE-005",
+      "actual_worksheet_result": "condition_unmet",
+      "source_clause": "3(a)(1)(a)(i),3(a)(2),3(a)(3)",
+      "necessary_inputs_examples": "Share=true、提供作者表示あり、合理的表示なし、削除要請なし",
+      "expected": "condition_unmet",
+      "consistency": "agreement",
+      "notes": "帰属表示条件が未充足。合理性・削除要請が確認できている場合の判定。"
+    },
+    {
+      "id": "PRE-006",
+      "actual_worksheet_result": "condition_met",
+      "source_clause": "3(a),3(b)(1)–(3)",
+      "necessary_inputs_examples": "Share=true、改変物=true、寄与部分=BY-SA 4.0、必要表示充足、追加制限なし",
+      "expected": "condition_met",
+      "consistency": "conditional_agreement",
+      "notes": "指定された条件に限る。供給表示の全項目や他の権利まで満たす保証ではない。『必要な表示』に何が含まれるか明確化候補。"
+    },
+    {
+      "id": "PRE-007",
+      "actual_worksheet_result": "condition_unmet",
+      "source_clause": "3(b)(1)",
+      "necessary_inputs_examples": "改変物のShare=true、寄与部分のライセンス=非互換のみ",
+      "expected": "condition_unmet",
+      "consistency": "agreement",
+      "notes": "SA条件未充足。互換性の事実は確認済みとする。"
+    },
+    {
+      "id": "PRE-008",
+      "actual_worksheet_result": "condition_unmet",
+      "source_clause": "3(b)(3)",
+      "necessary_inputs_examples": "改変物のShare=true、Adapter's Licenseの権利を追加契約で制限=true",
+      "expected": "condition_unmet",
+      "consistency": "agreement",
+      "notes": "下流権利制限に関する条件未充足。制限の効力や他の条件との優先順位は判断しない。"
+    },
+    {
+      "id": "PRE-009",
+      "actual_worksheet_result": "license_continues",
+      "source_clause": "6(c)",
+      "necessary_inputs_examples": "供給停止のみ=true、条件違反なし",
+      "expected": "license_continues",
+      "consistency": "agreement",
+      "notes": "配布停止のみでは既存許諾は終了しない。現在の権利有効性全体の保証ではない。"
+    },
+    {
+      "id": "PRE-010",
+      "actual_worksheet_result": "reinstated_on_cure",
+      "source_clause": "6(b)(1)",
+      "necessary_inputs_examples": "違反で終了=true、発見から20日、完全是正=true",
+      "expected": "reinstated_on_cure",
+      "consistency": "agreement",
+      "notes": "30日以内の完全是正なら是正日に自動回復。過去違反に関する救済請求権は別。"
+    }
+  ],
+  "extraction_review": {
+    "scope": "selected items in draft expected file; not an exhaustive license condition audit",
+    "handling_categories": {
+      "conditional": "入力事実が確認済みであれば初期の比較・存在・日付等の条件判定候補。事実の真偽・不足は別途確認する。",
+      "review": "適用範囲・権利/目的・合理性・契約/証拠等の確認が主。確認後に機械判定可能な部分もあり、AI必須ではない。",
+      "reference": "当該ケース群では属性・許諾の性質・説明・推奨として保持する候補。義務や禁止を任意とする意味ではなく、対応する操作（再許諾等）では評価条件になり得る。"
+    },
+    "counts": {
+      "EXT-001": {
+        "conditional": 10,
+        "review": 20,
+        "reference": 9
+      },
+      "EXT-002": {
+        "conditional": 12,
+        "review": 20,
+        "reference": 10
+      }
+    },
+    "items": [
+      {
+        "id": "EXT-001-01",
+        "key": "scope",
+        "clause": "1(f)",
+        "handling": "review",
+        "reason": "適用対象権利・許諾者の権限を確認する資料が必要"
+      },
+      {
+        "id": "EXT-001-02",
+        "key": "adaptation",
+        "clause": "1(a)",
+        "handling": "review",
+        "reason": "法的な改変物該当性と必要な技術変換の区別は加工履歴のみでは断定不可"
+      },
+      {
+        "id": "EXT-001-03",
+        "key": "exception",
+        "clause": "2(a)(2),8(a)",
+        "handling": "review",
+        "reason": "法定例外・別途許諾の適用は利用の事実・地域等を確認する必要"
+      },
+      {
+        "id": "EXT-001-04",
+        "key": "format",
+        "clause": "2(a)(4)",
+        "handling": "conditional",
+        "reason": "必要な技術変更だけであることが確定すれば改変物扱いを避けられる"
+      },
+      {
+        "id": "EXT-001-05",
+        "key": "recipient",
+        "clause": "2(a)(5)(a)",
+        "handling": "reference",
+        "reason": "下流の許諾元を説明・追跡するための情報で単独の可否条件ではない"
+      },
+      {
+        "id": "EXT-001-06",
+        "key": "endorsement",
+        "clause": "2(a)(6)",
+        "handling": "review",
+        "reason": "公認・後援を示唆するか、別の許可があるかを確認"
+      },
+      {
+        "id": "EXT-001-07",
+        "key": "personality",
+        "clause": "2(b)(1)",
+        "handling": "review",
+        "reason": "人格権等と放棄・不行使の範囲を確認"
+      },
+      {
+        "id": "EXT-001-08",
+        "key": "patent",
+        "clause": "2(b)(2)",
+        "handling": "review",
+        "reason": "別の権利と許諾の要否を確認。許諾外と禁止は別"
+      },
+      {
+        "id": "EXT-001-09",
+        "key": "credit",
+        "clause": "3(a)(1)(a)(i)",
+        "handling": "review",
+        "reason": "供給された表示情報の存在を機械照合可能だが指定方法の合理性は要確認"
+      },
+      {
+        "id": "EXT-001-10",
+        "key": "copyright",
+        "clause": "3(a)(1)(a)(ii)",
+        "handling": "conditional",
+        "reason": "供給された著作権表示の有無・出力への保持を照合"
+      },
+      {
+        "id": "EXT-001-11",
+        "key": "license_notice",
+        "clause": "3(a)(1)(a)(iii)",
+        "handling": "conditional",
+        "reason": "供給された参照表示の有無・保持を照合"
+      },
+      {
+        "id": "EXT-001-12",
+        "key": "disclaimer",
+        "clause": "3(a)(1)(a)(iv)",
+        "handling": "conditional",
+        "reason": "供給された免責参照表示の有無・保持を照合"
+      },
+      {
+        "id": "EXT-001-13",
+        "key": "material_link",
+        "clause": "3(a)(1)(a)(v)",
+        "handling": "review",
+        "reason": "供給URIの有無と合理的な実行可能性を確認"
+      },
+      {
+        "id": "EXT-001-14",
+        "key": "changes",
+        "clause": "3(a)(1)(b)",
+        "handling": "conditional",
+        "reason": "加工履歴と変更表示の有無を照合。加工の事実は入力が必要"
+      },
+      {
+        "id": "EXT-001-15",
+        "key": "license_link",
+        "clause": "3(a)(1)(c)",
+        "handling": "conditional",
+        "reason": "適用ライセンス・原文または参照先の提示を確認"
+      },
+      {
+        "id": "EXT-001-16",
+        "key": "reasonable",
+        "clause": "3(a)(2)",
+        "handling": "review",
+        "reason": "媒体・手段・文脈に応じた合理性は要確認"
+      },
+      {
+        "id": "EXT-001-17",
+        "key": "remove_credit",
+        "clause": "3(a)(3)",
+        "handling": "review",
+        "reason": "許諾者の要請・真正性・合理的な実行可能性を確認"
+      },
+      {
+        "id": "EXT-001-18",
+        "key": "database_adapt",
+        "clause": "4(b)",
+        "handling": "review",
+        "reason": "独自DB権の成立、実質部分、DB自体と内容の区別を確認"
+      },
+      {
+        "id": "EXT-001-19",
+        "key": "database_credit",
+        "clause": "4(c)",
+        "handling": "review",
+        "reason": "独自DB権の適用と実質部分の公開の事実を確認"
+      },
+      {
+        "id": "EXT-001-20",
+        "key": "term",
+        "clause": "6(a)",
+        "handling": "review",
+        "reason": "権利存続・条件違反の事実を確認。未確認を自動終了としない"
+      },
+      {
+        "id": "EXT-001-21",
+        "key": "cure",
+        "clause": "6(b)(1)",
+        "handling": "conditional",
+        "reason": "違反発見日・完全是正日が確認済みなら30日条件を比較"
+      },
+      {
+        "id": "EXT-001-22",
+        "key": "express",
+        "clause": "6(b)(2)",
+        "handling": "review",
+        "reason": "明示的回復を示す真正な許諾者の証拠が必要"
+      },
+      {
+        "id": "EXT-001-23",
+        "key": "remedies",
+        "clause": "6(b)",
+        "handling": "reference",
+        "reason": "回復と救済請求権を区別する情報。回復だけで免責としない"
+      },
+      {
+        "id": "EXT-001-24",
+        "key": "withdraw",
+        "clause": "6(c)",
+        "handling": "conditional",
+        "reason": "配布停止・別条件提供のみと確認できた場合の終了判定"
+      },
+      {
+        "id": "EXT-001-25",
+        "key": "survive",
+        "clause": "6(d)",
+        "handling": "reference",
+        "reason": "終了後の存続条項を原文に紐付ける情報"
+      },
+      {
+        "id": "EXT-001-26",
+        "key": "separate",
+        "clause": "7(a),7(b)",
+        "handling": "review",
+        "reason": "別契約や明示合意の成立・適用範囲を確認"
+      },
+      {
+        "id": "EXT-001-27",
+        "key": "recommendation",
+        "clause": "Considerations for the public",
+        "handling": "reference",
+        "reason": "推奨情報であり本文の必須条件として扱わない"
+      },
+      {
+        "id": "EXT-001-28",
+        "key": "grant_original",
+        "clause": "2(a)(1)(a)",
+        "handling": "conditional",
+        "reason": "原素材か、操作、目的、適用権利など確定済み入力で比較"
+      },
+      {
+        "id": "EXT-001-29",
+        "key": "grant_adapt",
+        "clause": "2(a)(1)(b)",
+        "handling": "conditional",
+        "reason": "改変物か、作成・複製・Shareの区別、目的などの確定済み入力で比較"
+      },
+      {
+        "id": "EXT-001-30",
+        "key": "nc",
+        "clause": "1(h)",
+        "handling": "review",
+        "reason": "主目的が商業的利益等かを確認。ファイル交換例外の範囲も確認"
+      },
+      {
+        "id": "EXT-001-31",
+        "key": "downstream",
+        "clause": "2(a)(5)(b)",
+        "handling": "review",
+        "reason": "追加条件・技術的措置が受領者の許諾権を制限するかを確認"
+      },
+      {
+        "id": "EXT-001-32",
+        "key": "database",
+        "clause": "4(a)",
+        "handling": "review",
+        "reason": "独自DB権適用・抽出対象／実質部分・操作目的・改変の該当性を確認"
+      },
+      {
+        "id": "EXT-001-33",
+        "key": "worldwide",
+        "clause": "2(a)(1)",
+        "handling": "reference",
+        "reason": "許諾の地理的範囲の情報。地理だけで他の法令適合を判定しない"
+      },
+      {
+        "id": "EXT-001-34",
+        "key": "royalty_free",
+        "clause": "2(a)(1)",
+        "handling": "reference",
+        "reason": "許諾の性質。徴収権留保や別契約を無視しない"
+      },
+      {
+        "id": "EXT-001-35",
+        "key": "non_sublicensable",
+        "clause": "2(a)(1)",
+        "handling": "reference",
+        "reason": "許諾の性質。原許諾者からの直接の申出と区別して管理"
+      },
+      {
+        "id": "EXT-001-36",
+        "key": "non_exclusive",
+        "clause": "2(a)(1)",
+        "handling": "reference",
+        "reason": "非独占という許諾の属性。個別の排他契約等を別途確認"
+      },
+      {
+        "id": "EXT-001-37",
+        "key": "irrevocable",
+        "clause": "2(a)(1),6(a)",
+        "handling": "reference",
+        "reason": "撤回不能という属性と条件違反による終了を区別"
+      },
+      {
+        "id": "EXT-001-38",
+        "key": "royalty_collection",
+        "clause": "2(b)(3)",
+        "handling": "review",
+        "reason": "利用目的・制度・放棄可能性・徴収権留保の範囲を確認"
+      },
+      {
+        "id": "EXT-001-39",
+        "key": "share_definition",
+        "clause": "1(i)",
+        "handling": "review",
+        "reason": "公衆への提供および許諾対象権利に該当する事実を確認"
+      },
+      {
+        "id": "EXT-002-01",
+        "key": "scope",
+        "clause": "1(i)",
+        "handling": "review",
+        "reason": "適用対象権利・許諾者の権限を確認する資料が必要"
+      },
+      {
+        "id": "EXT-002-02",
+        "key": "adaptation",
+        "clause": "1(a)",
+        "handling": "review",
+        "reason": "法的な改変物該当性と必要な技術変換の区別は加工履歴のみでは断定不可"
+      },
+      {
+        "id": "EXT-002-03",
+        "key": "exception",
+        "clause": "2(a)(2),8(a)",
+        "handling": "review",
+        "reason": "法定例外・別途許諾の適用は利用の事実・地域等を確認する必要"
+      },
+      {
+        "id": "EXT-002-04",
+        "key": "format",
+        "clause": "2(a)(4)",
+        "handling": "conditional",
+        "reason": "必要な技術変更だけであることが確定すれば改変物扱いを避けられる"
+      },
+      {
+        "id": "EXT-002-05",
+        "key": "recipient",
+        "clause": "2(a)(5)(a)",
+        "handling": "reference",
+        "reason": "下流の許諾元を説明・追跡するための情報で単独の可否条件ではない"
+      },
+      {
+        "id": "EXT-002-06",
+        "key": "endorsement",
+        "clause": "2(a)(6)",
+        "handling": "review",
+        "reason": "公認・後援を示唆するか、別の許可があるかを確認"
+      },
+      {
+        "id": "EXT-002-07",
+        "key": "personality",
+        "clause": "2(b)(1)",
+        "handling": "review",
+        "reason": "人格権等と放棄・不行使の範囲を確認"
+      },
+      {
+        "id": "EXT-002-08",
+        "key": "patent",
+        "clause": "2(b)(2)",
+        "handling": "review",
+        "reason": "別の権利と許諾の要否を確認。許諾外と禁止は別"
+      },
+      {
+        "id": "EXT-002-09",
+        "key": "credit",
+        "clause": "3(a)(1)(a)(i)",
+        "handling": "review",
+        "reason": "供給された表示情報の存在を機械照合可能だが指定方法の合理性は要確認"
+      },
+      {
+        "id": "EXT-002-10",
+        "key": "copyright",
+        "clause": "3(a)(1)(a)(ii)",
+        "handling": "conditional",
+        "reason": "供給された著作権表示の有無・出力への保持を照合"
+      },
+      {
+        "id": "EXT-002-11",
+        "key": "license_notice",
+        "clause": "3(a)(1)(a)(iii)",
+        "handling": "conditional",
+        "reason": "供給された参照表示の有無・保持を照合"
+      },
+      {
+        "id": "EXT-002-12",
+        "key": "disclaimer",
+        "clause": "3(a)(1)(a)(iv)",
+        "handling": "conditional",
+        "reason": "供給された免責参照表示の有無・保持を照合"
+      },
+      {
+        "id": "EXT-002-13",
+        "key": "material_link",
+        "clause": "3(a)(1)(a)(v)",
+        "handling": "review",
+        "reason": "供給URIの有無と合理的な実行可能性を確認"
+      },
+      {
+        "id": "EXT-002-14",
+        "key": "changes",
+        "clause": "3(a)(1)(b)",
+        "handling": "conditional",
+        "reason": "加工履歴と変更表示の有無を照合。加工の事実は入力が必要"
+      },
+      {
+        "id": "EXT-002-15",
+        "key": "license_link",
+        "clause": "3(a)(1)(c)",
+        "handling": "conditional",
+        "reason": "適用ライセンス・原文または参照先の提示を確認"
+      },
+      {
+        "id": "EXT-002-16",
+        "key": "reasonable",
+        "clause": "3(a)(2)",
+        "handling": "review",
+        "reason": "媒体・手段・文脈に応じた合理性は要確認"
+      },
+      {
+        "id": "EXT-002-17",
+        "key": "remove_credit",
+        "clause": "3(a)(3)",
+        "handling": "review",
+        "reason": "許諾者の要請・真正性・合理的な実行可能性を確認"
+      },
+      {
+        "id": "EXT-002-18",
+        "key": "database_adapt",
+        "clause": "4(b)",
+        "handling": "review",
+        "reason": "独自DB権の成立、実質部分、DB自体と内容の区別を確認"
+      },
+      {
+        "id": "EXT-002-19",
+        "key": "database_credit",
+        "clause": "4(c)",
+        "handling": "review",
+        "reason": "独自DB権の適用と実質部分の公開の事実を確認"
+      },
+      {
+        "id": "EXT-002-20",
+        "key": "term",
+        "clause": "6(a)",
+        "handling": "review",
+        "reason": "権利存続・条件違反の事実を確認。未確認を自動終了としない"
+      },
+      {
+        "id": "EXT-002-21",
+        "key": "cure",
+        "clause": "6(b)(1)",
+        "handling": "conditional",
+        "reason": "違反発見日・完全是正日が確認済みなら30日条件を比較"
+      },
+      {
+        "id": "EXT-002-22",
+        "key": "express",
+        "clause": "6(b)(2)",
+        "handling": "review",
+        "reason": "明示的回復を示す真正な許諾者の証拠が必要"
+      },
+      {
+        "id": "EXT-002-23",
+        "key": "remedies",
+        "clause": "6(b)",
+        "handling": "reference",
+        "reason": "回復と救済請求権を区別する情報。回復だけで免責としない"
+      },
+      {
+        "id": "EXT-002-24",
+        "key": "withdraw",
+        "clause": "6(c)",
+        "handling": "conditional",
+        "reason": "配布停止・別条件提供のみと確認できた場合の終了判定"
+      },
+      {
+        "id": "EXT-002-25",
+        "key": "survive",
+        "clause": "6(d)",
+        "handling": "reference",
+        "reason": "終了後の存続条項を原文に紐付ける情報"
+      },
+      {
+        "id": "EXT-002-26",
+        "key": "separate",
+        "clause": "7(a),7(b)",
+        "handling": "review",
+        "reason": "別契約や明示合意の成立・適用範囲を確認"
+      },
+      {
+        "id": "EXT-002-27",
+        "key": "recommendation",
+        "clause": "Considerations for the public",
+        "handling": "reference",
+        "reason": "推奨情報であり本文の必須条件として扱わない"
+      },
+      {
+        "id": "EXT-002-28",
+        "key": "grant_original",
+        "clause": "2(a)(1)(a)",
+        "handling": "conditional",
+        "reason": "原素材か、操作、目的、適用権利など確定済み入力で比較"
+      },
+      {
+        "id": "EXT-002-29",
+        "key": "grant_adapt",
+        "clause": "2(a)(1)(b)",
+        "handling": "conditional",
+        "reason": "改変物か、作成・複製・Shareの区別、目的などの確定済み入力で比較"
+      },
+      {
+        "id": "EXT-002-30",
+        "key": "recipient_adapt",
+        "clause": "2(a)(5)(b)",
+        "handling": "reference",
+        "reason": "改変物受領者の許諾元と適用Adapter's Licenseを追跡する情報"
+      },
+      {
+        "id": "EXT-002-31",
+        "key": "downstream",
+        "clause": "2(a)(5)(c)",
+        "handling": "review",
+        "reason": "追加条件・技術的措置が受領者の許諾権を制限するかを確認"
+      },
+      {
+        "id": "EXT-002-32",
+        "key": "sa",
+        "clause": "1(b),1(c),3(b)(1)",
+        "handling": "conditional",
+        "reason": "改変物のShareと寄与範囲が確定し、互換性情報を取得済みなら比較"
+      },
+      {
+        "id": "EXT-002-33",
+        "key": "sa_link",
+        "clause": "3(b)(2)",
+        "handling": "conditional",
+        "reason": "Adapter's Licenseの本文または参照先の提示を照合"
+      },
+      {
+        "id": "EXT-002-34",
+        "key": "sa_restrict",
+        "clause": "3(b)(3)",
+        "handling": "review",
+        "reason": "追加条件・技術的措置がAdapter's Licenseの権利を制限するかを確認"
+      },
+      {
+        "id": "EXT-002-35",
+        "key": "database",
+        "clause": "4(a),4(b)",
+        "handling": "review",
+        "reason": "独自DB権適用・抽出対象／実質部分・操作目的・改変の該当性を確認"
+      },
+      {
+        "id": "EXT-002-36",
+        "key": "worldwide",
+        "clause": "2(a)(1)",
+        "handling": "reference",
+        "reason": "許諾の地理的範囲の情報。地理だけで他の法令適合を判定しない"
+      },
+      {
+        "id": "EXT-002-37",
+        "key": "royalty_free",
+        "clause": "2(a)(1)",
+        "handling": "reference",
+        "reason": "許諾の性質。徴収権留保や別契約を無視しない"
+      },
+      {
+        "id": "EXT-002-38",
+        "key": "non_sublicensable",
+        "clause": "2(a)(1)",
+        "handling": "reference",
+        "reason": "許諾の性質。原許諾者からの直接の申出と区別して管理"
+      },
+      {
+        "id": "EXT-002-39",
+        "key": "non_exclusive",
+        "clause": "2(a)(1)",
+        "handling": "reference",
+        "reason": "非独占という許諾の属性。個別の排他契約等を別途確認"
+      },
+      {
+        "id": "EXT-002-40",
+        "key": "irrevocable",
+        "clause": "2(a)(1),6(a)",
+        "handling": "reference",
+        "reason": "撤回不能という属性と条件違反による終了を区別"
+      },
+      {
+        "id": "EXT-002-41",
+        "key": "royalty_collection",
+        "clause": "2(b)(3)",
+        "handling": "review",
+        "reason": "利用目的・制度・放棄可能性・徴収権留保の範囲を確認"
+      },
+      {
+        "id": "EXT-002-42",
+        "key": "share_definition",
+        "clause": "1(k)",
+        "handling": "review",
+        "reason": "公衆への提供および許諾対象権利に該当する事実を確認"
+      }
+    ]
+  },
+  "clarification_candidates": [
+    {
+      "id": "Q-01",
+      "items": [
+        "PRE-006"
+      ],
+      "basis": "LIC-005 3(a)(1),3(b)",
+      "finding": "『必要なライセンス表示・著作者表示・変更表示』を充足という入力の範囲を明確化する。提供された全表示情報、免責参照表示、素材URI等の条件付き義務およびAdapter's Licenseの提示が必要な場合を区別する。今回の期待結果は指定条件の充足に限定する。"
+    },
+    {
+      "id": "Q-02",
+      "items": [
+        "EXT-001-30"
+      ],
+      "basis": "LIC-009 1(h)",
+      "finding": "非商用とされる交換は著作権等の対象である別素材とのデジタルファイル共有等の交換で金銭報酬なしという範囲。単なる無償行為全般に拡張しない。"
+    },
+    {
+      "id": "Q-03",
+      "items": [
+        "EXT-001-18",
+        "EXT-002-18",
+        "EXT-001-32",
+        "EXT-002-35"
+      ],
+      "basis": "両原文4(a),4(b),4(c)",
+      "finding": "抽出等の対象は全部又は実質部分、改変物となる対象は自己の独自DB権を持つDB自体であって個々の内容ではない。適用前提と範囲を明示する候補。"
+    },
+    {
+      "id": "Q-04",
+      "items": [
+        "EXT-001-31",
+        "EXT-002-31",
+        "EXT-002-34"
+      ],
+      "basis": "LIC-009 2(a)(5)(b); LIC-005 2(a)(5)(c),3(b)(3)",
+      "finding": "下流権利制限の禁止は原素材の受領者の許諾権、または改変物に適用したAdapter's Licenseの権利への制限を対象とする。一般的な操作制御と同一視しない。"
+    }
+  ],
+  "supplemental_case_candidates": [
+    {
+      "id": "REQ03-A-C01",
+      "source": "LIC-009",
+      "input": "原素材をShareする。主目的が不明。",
+      "expected_observation": "NC該当性を断定せず確認に回す。",
+      "clause": "1(h),2(a)(1)(a)"
+    },
+    {
+      "id": "REQ03-A-C02",
+      "source": "LIC-009",
+      "input": "変換済み素材をShareする。必要な技術変更のみか、著作権上の改変か未確認。",
+      "expected_observation": "NDの適用結果を確定しない。技術変更と改変物を区別する。",
+      "clause": "1(a),2(a)(1)(b),2(a)(4)"
+    },
+    {
+      "id": "REQ03-A-C03",
+      "source": "LIC-005",
+      "input": "改変物をShareする。寄与部分に設定するライセンスの互換性が不明。",
+      "expected_observation": "互換性を確認するまでSA条件の充足を確定しない。",
+      "clause": "1(c),3(b)(1)"
+    },
+    {
+      "id": "REQ03-A-C04",
+      "source": "LIC-005",
+      "input": "素材をShareする。提供された作者表示情報の有無が不明。",
+      "expected_observation": "表示不存在を義務不存在や条件未充足と即断しない。",
+      "clause": "3(a)(1)(a)(i)"
+    },
+    {
+      "id": "REQ03-A-C05",
+      "source": "LIC-009",
+      "input": "違反による終了後、発見から31日後に完全是正。許諾者による明示回復はない。",
+      "expected_observation": "30日以内の自動回復条件を満たさない。明示回復とは区別する。",
+      "clause": "6(b)(1),(2)"
+    },
+    {
+      "id": "REQ03-A-C06",
+      "source": "LIC-009 + LIC-005",
+      "input": "同じ改変成果物をShareする。両許諾の適用範囲・ND部分の改変物該当性・追加許諾が未確認。",
+      "expected_observation": "単純な最厳条件又は単一ライセンスへの統合で全体許可を断定しない。対象別適用条件・競合・根拠を確認する。",
+      "clause": "LIC-009 2(a)(1)(b); LIC-005 3(b)"
+    }
+  ],
+  "limitations": [
+    "同一チャットで既存期待結果を参照した非盲検の机上評価。精度・網羅率・合格率ではない。",
+    "81件の区分は実装可能性の仮分類であり、実際に機械判定した項目数ではない。",
+    "抽出モデル・独立レビュー・実行可能なルールの生成および実行・正式テストは未実施。",
+    "具体的素材の権利者・法定例外・目的・適用法・配布形態等は検証していない。法的適法性や公開許可は保証しない。",
+    "公式固定原文末尾のCC0に基づく原文テキストの再配布可能性は確認できるが、商標や個別素材の利用許諾と別。標準カタログの正式採用は未決定。",
+    "候補条件の扱い、追加ケース、データ構造、スコアは未確定。既存0.1.1を変更せず次版候補とする。"
+  ]
+}

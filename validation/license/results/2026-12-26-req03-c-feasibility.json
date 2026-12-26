@@ -1,0 +1,606 @@
+{
+  "id": "REQ-03-C",
+  "date": "2026-12-26",
+  "status": "desk_review_complete_with_open_items",
+  "base_commit": "460f55b1c2f2815a793cc92863874d0d576e3cca",
+  "previous": "validation/license/results/2026-12-25-req03-b-feasibility.json",
+  "method": "ChatGPTによる公式資料・固定GitHub原文、JSON Schemaおよび公式Google DocsからのPDF書き出し原文の照合。実アセットの取得、独立AI抽出評価・ルール実行・法的判定は行っていない。",
+  "source_documents": [
+    {
+      "id": "vrm_legal",
+      "bytes": 25652,
+      "sha256": "3b7172907033476ecf66ab42d2bca93a641bf578708c4ce1569a4b025c5a0502",
+      "blob_sha": "40997c22b603d7e32d47e169ddf865f77b41acf9",
+      "verified": true,
+      "license_id": "LIC-001",
+      "name": "VRMパブリック・ライセンス文書 1.0",
+      "version": "1.0",
+      "official_url": "https://vrm.dev/licenses/1.0/",
+      "repo": "vrm-c/vrm.dev",
+      "commit": "6ac8f5be1fb32b61ad24a7c0d7da94a1134c6e88",
+      "path": "static/licenses/1.0/index.html",
+      "storage": "upstream_pinned_only",
+      "reuse_status": "原文そのものの再配布許諾を確認できなかったため転載しない。公式サイト表示と公式GitHub原文を照合。HTTP応答バイトとの同一性は未確認。"
+    },
+    {
+      "id": "vrm_meta_spec",
+      "bytes": 12601,
+      "sha256": "f4b762c32712b1f9ab7fdb27f06e9e7a6ac937a7ba531d98282deb005ceb5ed9",
+      "blob_sha": "9d4936c5dc2b9c55a8bd6112a294772e3675e350",
+      "verified": true,
+      "license_id": "LIC-001",
+      "name": "VRMC_vrm.meta 日本語仕様",
+      "repo": "vrm-c/vrm-specification",
+      "commit": "94e82dd346fa6cf0337c4421728640e5252dd38e",
+      "path": "specification/VRMC_vrm-1.0/meta.ja.md",
+      "storage": "upstream_pinned_only",
+      "reuse_status": "仕様自体の再配布許諾未確認。原文転載なし。"
+    },
+    {
+      "id": "vrm_meta_schema",
+      "bytes": 3850,
+      "sha256": "8d1d11ce15deedf91da1c5179febf4cc59168a02701e631538962d61f0e146f2",
+      "blob_sha": "604c4142361206b872f1d0fa9d1e174d02db3feb",
+      "verified": true,
+      "license_id": "LIC-001",
+      "name": "VRMC_vrm.meta JSON Schema",
+      "repo": "vrm-c/vrm-specification",
+      "commit": "94e82dd346fa6cf0337c4421728640e5252dd38e",
+      "path": "specification/VRMC_vrm-1.0/schema/VRMC_vrm.meta.schema.json",
+      "storage": "upstream_pinned_only",
+      "reuse_status": "仕様自体の再配布許諾未確認。原文転載なし。"
+    },
+    {
+      "license_id": "LIC-002",
+      "name": "VN3ライセンス_日本語（正文）_Ver.1.10__公開書式",
+      "version": "1.10",
+      "official_url": "https://www.vn3.org/terms",
+      "source_url": "https://docs.google.com/document/d/1r5exLnCwh1Bny-cH1ZPrjIX8wrnfDfZspCQq1b92ZYo/edit?usp=sharing",
+      "format": "PDF exported directly from official public Google Docs template",
+      "language": "ja",
+      "pages": 11,
+      "bytes": 1121632,
+      "sha256": "45cb8e2d13d1994b8061d6074a768517f4518b5b52bb0a8424a661dc10b61621",
+      "blob_sha": "e1ff5efa1acedbd499a85a25e8d62a9ce9cdf5b4",
+      "storage": "validation/license/sources/vrm-vn3-2026-12-26/LIC-002-v1.10-ja-template.pdf",
+      "reuse_status": "公式本文・解説でテンプレート・生成PDFの無償・商用非商用利用を認める。サイトポリシーに従い、無改変の公式出典資料として保存。権利放棄とはみなさず、個別配布素材や第三者の規約に流用しない。ロゴを製品表示に利用しない。",
+      "notes": "Google Docsネイティブファイルではなく取得日時のPDF書き出し。テキスト抽出で本文と選択肢を確認。"
+    }
+  ],
+  "additional_official_refs": [
+    "https://www.vn3.org/terms",
+    "https://www.vn3.org/generator",
+    "https://www.vn3.org/history",
+    "https://www.vn3.org/guidance",
+    "https://www.vn3.org/policy",
+    "https://github.com/vrm-c/vrm.dev/issues/4"
+  ],
+  "vrm": {
+    "configuration_fields": [
+      {
+        "field": "avatarPermission",
+        "type": "string",
+        "values": [
+          "onlyAuthor",
+          "onlySeparatelyLicensedPerson",
+          "everyone"
+        ],
+        "default": "onlyAuthor",
+        "dimension": "アバター利用者資格",
+        "clause": "第1条(o)(p)、第2条(a)(1)B、第3条(c)",
+        "notes": "作者／個別許諾者／全員。モデル利用と人格付与を区別し、実際の利用者資格を確認する。"
+      },
+      {
+        "field": "allowExcessivelyViolentUsage",
+        "type": "boolean",
+        "default": false,
+        "dimension": "暴力表現",
+        "clause": "第3条(d)",
+        "notes": "生成影像の表現について評価。操作UIの単純禁止と同一視しない。"
+      },
+      {
+        "field": "allowExcessivelySexualUsage",
+        "type": "boolean",
+        "default": false,
+        "dimension": "性的表現",
+        "clause": "第3条(d)",
+        "notes": "生成影像の表現について評価。法令や他の条件とは別。"
+      },
+      {
+        "field": "commercialUsage",
+        "type": "string",
+        "values": [
+          "personalNonProfit",
+          "personalProfit",
+          "corporation"
+        ],
+        "default": "personalNonProfit",
+        "dimension": "利用主体・目的",
+        "clause": "第1条(j)、第2条(a)(2)(3)",
+        "notes": "個人非商用、個人商用可、法人も可を区別し、実際の主体・目的を確認。"
+      },
+      {
+        "field": "allowPoliticalOrReligiousUsage",
+        "type": "boolean",
+        "default": false,
+        "dimension": "政治・宗教目的",
+        "clause": "第3条(d)",
+        "notes": "目的・表現の該当性を確認。"
+      },
+      {
+        "field": "allowAntisocialOrHateUsage",
+        "type": "boolean",
+        "default": false,
+        "dimension": "反社会・憎悪表現",
+        "clause": "第3条(d)",
+        "notes": "影像の該当性に関する事実確認。"
+      },
+      {
+        "field": "creditNotation",
+        "type": "string",
+        "values": [
+          "required",
+          "unnecessary"
+        ],
+        "default": "required",
+        "dimension": "クレジット義務",
+        "clause": "第3条(a)",
+        "notes": "再配布、モデル利用、アバター利用に発動。供給情報、改変表示、許諾の提示、削除要請を確認。"
+      },
+      {
+        "field": "allowRedistribution",
+        "type": "boolean",
+        "default": false,
+        "dimension": "原素材の再配布",
+        "clause": "第1条(k)、第2条(a)(1)A",
+        "notes": "VRMファイルの公衆提供と利用に必要な限度の複製等を区別。"
+      },
+      {
+        "field": "modification",
+        "type": "string",
+        "values": [
+          "prohibited",
+          "allowModification",
+          "allowModificationRedistribution"
+        ],
+        "default": "prohibited",
+        "dimension": "改変・改変物再配布",
+        "clause": "第2条(a)(1)C/D、(7)、第3条(b)",
+        "notes": "改変作成と改変物再配布を分け、必要な技術変更の例外、改変者のライセンス条件を確認。"
+      }
+    ],
+    "other_fields": [
+      {
+        "field": "licenseUrl",
+        "meaning": "必須、文書の識別。VRM 1.0は https://vrm.dev/licenses/1.0/ を許容。スキーマの型検査のみではURLの意味的適合は保証しない。"
+      },
+      {
+        "field": "otherLicenseUrl",
+        "meaning": "追加条件の原文参照。存在する場合取得・適用範囲確認が必要。任意欄の欠落を既定の許諾文書の欠落と混同しない。"
+      },
+      {
+        "field": "authors / copyrightInformation / references / thirdPartyLicenses",
+        "meaning": "帰属・来歴・第三者許諾の証拠。作者と権利者、記載と権原確認を区別。"
+      }
+    ],
+    "shared_with_cc": [
+      "対象・権限・法定例外（第1条、第2条(a)(5)、第7条）",
+      "必要な技術変更、再許諾と下流直接提示、追加制限（第2条(a)(7)(8)）",
+      "他権利、使用料、無保証・責任制限（第2条(b)、第4条）",
+      "違反で自動終了、発見から30日以内の是正又は明示回復、配布停止のみで終了しない（第5条）"
+    ],
+    "differences": [
+      "第1条(k),(n)–(p): VRMファイルの提供とモデル映像/人格付与した映像利用は別。必要な複製等は定義上の再配布でない場合がある。",
+      "第3条(a): 選択された帰属義務は再配布だけでなくモデル利用・アバター利用にも発動。",
+      "第3条(b): 改変者の条件は受領者への原許諾適用を妨げず、同一又はより制限的である必要。再配布時に改変者の条件をmetaに含める。第2条(a)(8)の下流制限禁止との適用範囲を区別。CC SA互換性規則と同一ではない。",
+      "第3条(c)(d): 人格付与者・表現条件を評価する。表現条件を一般の操作禁止へ無条件に変換しない。",
+      "第2条(a)(6)の期間参照は原文で第6条(a)だが、実際の期間条項は第5条。出典上の不整合候補として記録し、原文を修正せず照会候補とする。"
+    ],
+    "unknowns": [
+      "正しいVRMバージョン・識別URL・型/enum・実メタ情報・外部許諾を確認する。任意項目の欠落と仕様違反を区別。JSON Schemaのdefaultを検証器が自動代入するとは仮定しない。",
+      "VRMパブリック・ライセンス原文と仕様原文の再配布許可は未確認。固定上流参照・ハッシュを記録し、正式オフライン同梱の原文採用は保留。",
+      "実ファイル解析・変換操作・具体的な権利関係は未検証。"
+    ]
+  },
+  "vn3": {
+    "template_version": "1.10",
+    "history_release": "2022-06-01",
+    "generator_page_display_version": "1.11",
+    "generator_actual_output_version": "unverified_not_generated",
+    "template_and_generator_version_distinct": true,
+    "options": [
+      {
+        "id": "A",
+        "dimension": "個人利用",
+        "notes": "利用主体・非営利／経費補填を含む非営利有償／営利・非営利・不可・問い合わせ",
+        "source": "個別条件2"
+      },
+      {
+        "id": "B",
+        "dimension": "法人利用",
+        "notes": "Aとは独立した主体別設定",
+        "source": "個別条件2"
+      },
+      {
+        "id": "C",
+        "dimension": "ソーシャル系サービスに自己利用のためアップロード",
+        "notes": "サービス種別、自己利用、必要最小限の再許諾",
+        "source": "個別条件2"
+      },
+      {
+        "id": "D",
+        "dimension": "オンラインゲームに自己利用のためアップロード",
+        "notes": "Cと別のサービス種別",
+        "source": "個別条件2"
+      },
+      {
+        "id": "E",
+        "dimension": "サービス内で第三者に利用させる",
+        "notes": "提供対象が限定される選択肢と一般公開を分離",
+        "source": "個別条件2"
+      },
+      {
+        "id": "F",
+        "dimension": "性的表現",
+        "notes": "許可、棲み分け条件、私的使用例外、禁止、問い合わせ",
+        "source": "個別条件2"
+      },
+      {
+        "id": "G",
+        "dimension": "暴力表現",
+        "notes": "Fと同様の選択肢・別項目",
+        "source": "個別条件2"
+      },
+      {
+        "id": "H",
+        "dimension": "政治・宗教利用",
+        "notes": "許可、禁止、私的使用例外、問い合わせ",
+        "source": "個別条件2"
+      },
+      {
+        "id": "I",
+        "dimension": "調整・外観を維持するポリゴン削減・形式変換",
+        "notes": "最小修正、外観保持、変換と改変を分離",
+        "source": "個別条件2"
+      },
+      {
+        "id": "J",
+        "dimension": "元データ又はパーツの改変・同条件で利用",
+        "notes": "元モデルを主素体とする場合を含む",
+        "source": "個別条件2"
+      },
+      {
+        "id": "K",
+        "dimension": "他モデル改変のために元データ又はパーツを利用",
+        "notes": "他モデルが主素体の場合を含む。Jと独立",
+        "source": "個別条件2"
+      },
+      {
+        "id": "L",
+        "dimension": "調整・改変の外部委託と貸与",
+        "notes": "一般・正規ユーザー間・禁止・問い合わせ。委託目的外使用禁止義務も確認",
+        "source": "個別条件2"
+      },
+      {
+        "id": "M",
+        "dimension": "原データ再配布",
+        "notes": "一般／無償／同規約遵守／正規ユーザー間の組合せ、禁止、問い合わせ",
+        "source": "個別条件2"
+      },
+      {
+        "id": "N",
+        "dimension": "改変データ配布",
+        "notes": "Mとは独立、選択肢の組合せを確認",
+        "source": "個別条件2"
+      },
+      {
+        "id": "O",
+        "dimension": "映像・配信・放送",
+        "notes": "許可、オリジナルとの差異を要求する条件、禁止、問い合わせ",
+        "source": "個別条件2"
+      },
+      {
+        "id": "P",
+        "dimension": "出版・電子出版",
+        "notes": "Oと別媒体",
+        "source": "個別条件2"
+      },
+      {
+        "id": "Q",
+        "dimension": "有体物",
+        "notes": "Oと別媒体",
+        "source": "個別条件2"
+      },
+      {
+        "id": "R",
+        "dimension": "製品ソフトへの組込配布",
+        "notes": "容易に取り出せない状態、差異条件等",
+        "source": "個別条件2"
+      },
+      {
+        "id": "S",
+        "dimension": "メッシュ・ウェイト流用の衣装等",
+        "notes": "改変が著しく少ない場合を除く。私的本人のみ、目的別配布、作成不可、非該当、問い合わせ",
+        "source": "個別条件2"
+      },
+      {
+        "id": "T",
+        "dimension": "メッシュ・ウェイト不使用で規格準拠の衣装・テクスチャ等",
+        "notes": "Sから独立した利用。作成・配布を区別",
+        "source": "個別条件2"
+      },
+      {
+        "id": "U",
+        "dimension": "データをそのまま利用しない二次創作",
+        "notes": "目的別配布許可又は配布不可・問い合わせ。配布不可を作成不可と同一視しない",
+        "source": "個別条件2"
+      },
+      {
+        "id": "V",
+        "dimension": "クレジット",
+        "notes": "必須・任意の希望・不要・問い合わせ",
+        "source": "個別条件2"
+      },
+      {
+        "id": "W",
+        "dimension": "権利義務の譲渡等",
+        "notes": "許可・禁止・問い合わせ。データ再配布とは別",
+        "source": "個別条件2"
+      },
+      {
+        "id": "X",
+        "dimension": "特記事項",
+        "notes": "本文・他の個別条件に対する当該契約内の優先条件。自然言語や別途指示の確認",
+        "source": "個別条件3"
+      }
+    ],
+    "base_clauses": [
+      [
+        "第1条",
+        "対象データとパーツ、正規取得者、非営利有償と営利、調整と改変、権利義務譲渡の定義"
+      ],
+      [
+        "第2条",
+        "個別条件/特記事項の優先、必要最小限のシステム再許諾と例外、委託、記載のない利用には事前明示的許諾"
+      ],
+      [
+        "第3条",
+        "無保証・責任制限"
+      ],
+      [
+        "第4条",
+        "権利帰属・OSS等に適用される個別ライセンス優先（抵触部分）"
+      ],
+      [
+        "第5条",
+        "禁止と違反時の権利者による解除可能性。CC/VRMの自動終了や30日回復条件を流用しない。"
+      ],
+      [
+        "第6〜8条",
+        "損害対応、反社会的勢力、準拠法・言語・管轄・分離可能性"
+      ]
+    ],
+    "period_patterns": {
+      "A": "ユーザーとなった時から終了指示まで。権利者の別途指示への遵守又は利用終了、合理的周知、合理的範囲の定期確認。",
+      "B": "期間の定めなし。合理的に周知された条件変更の効力発生日以降の利用を同意とする条項。合理的範囲の定期確認。",
+      "C": "詳細本文では期間の定めなし、データのバージョンアップには旧規約を適用せず、新規約を適用。簡易一覧の説明と表現差がある（別の規約への正式同意の説明）。実際の契約本文を照合する。",
+      "other": "自由記述。個別原文・効力発生日・通知根拠・契約上の条件確認。"
+    },
+    "additional_observations": [
+      "参考一覧と契約正文の区別。A〜W選択肢、X、期間パターンはライセンサーごとの実際の選択が必要。ひな形の選択例だけでは特定素材の許諾を証明しない。",
+      "VN3解説によれば基準テンプレートに生成AI専用記述はない。学習、推論入力、出力、再配布、追加条項を分け、法的判断は行わない。",
+      "規約テンプレート/生成PDFの一般利用は認められるが、素材自体や個別規約の転載申諾とは別。日本語正文・翻訳参考・個別訂正を区別。",
+      "A/Bの定期確認条項は利用者側の契約上の義務候補であり、現行REQ-LICENSE-007のアプリ内バックグラウンド定期確認なしを変更しない。手動の確認・確認期限等での対応可否をREQ-04に残す。",
+      "公式ジェネレータの利用は未実施。メール/個人情報送信なし。履歴のテンプレート1.10とジェネレータページ見出し1.11を混同しない。"
+    ]
+  },
+  "assessment": {
+    "shared_model": "型・選択値／根拠文書、適用対象・条件発動・主体/目的/操作/出力/受領者・必要証拠・義務/例外/優先関係・時間/状態を共通機構で扱える見込み。固定ライセンスとパラメータ付きライセンス、自然言語で書かれた個別条件の違いを表現する。具体的スキーマは未確定。",
+    "direct_structure": "VRM: 9選択項目を公式JSON Schemaと仕様で照合。未記載は仕様上の既定値を識別し、型またはenum不正、未確認の外部条件と区別。VN3: PDFから23選択項目＋特記事項、期間パターンを机上で抽出。実際の選択値、自由記述の認識には確認が必要。",
+    "rights_vs_operation": "権利許諾範囲の評価と明示された機能利用禁止は分離。外部条件・別途許諾・法定例外、契約内の優先規定、他素材の独立した条件を区別。",
+    "requirements_pending": [
+      "REQ-CATALOG-001: 設定値、未記載・既定値由来、自由記述・外部参照の扱い",
+      "REQ-LICENSE-001〜007: 個別の期間・変更・解除条項と発効証拠、確認義務、未確認の制作/公開制御の整合",
+      "REQ-POLICY-009/010・REQ-RIGHTS-005: 許諾外/未情報/明示禁止の区別と、素材/操作/出力/提供先の境界",
+      "REQ-CATALOG-002: VRM原文同梱可否の追加確認。カタログ収録・原文転載・自動評価は別の判断"
+    ]
+  },
+  "cases": [
+    {
+      "id": "VRM-VN3-001",
+      "license_id": "LIC-001",
+      "scenario": "正当なVRM1.0 metaで任意項目9個を省略",
+      "expected_candidate": "固定スキーマの既定値を使用する候補。元値の未記載と有効値の既定値由来を保持。仕様外・欠損・不正値を既定値で補わない。",
+      "source": "meta schema; meta.ja.md",
+      "status": "desk_review_candidate"
+    },
+    {
+      "id": "VRM-VN3-002",
+      "license_id": "LIC-001",
+      "scenario": "avatarPermission=onlyAuthor、非作者が人格付与を伴わずモデル映像公開。他の条件を充足",
+      "expected_candidate": "モデル利用とアバター利用を区別。作者限定の条件だけでモデル利用は拒否しない。",
+      "source": "第1条(n)–(p)、第2条(a)(1)、第3条(c)",
+      "status": "desk_review_candidate"
+    },
+    {
+      "id": "VRM-VN3-003",
+      "license_id": "LIC-001",
+      "scenario": "onlySeparatelyLicensedPerson、個別許諾の証拠不明",
+      "expected_candidate": "許諾資格確認が必要。購入データの存在だけで自動許可しない。",
+      "source": "meta.avatarPermission、第3条(c)",
+      "status": "desk_review_candidate"
+    },
+    {
+      "id": "VRM-VN3-004",
+      "license_id": "LIC-001",
+      "scenario": "personalProfitで法人の非商用利用",
+      "expected_candidate": "当該主体条件では範囲外。目的だけで判定しない。",
+      "source": "meta.commercialUsage、第2条(a)(2)(3)",
+      "status": "desk_review_candidate"
+    },
+    {
+      "id": "VRM-VN3-005",
+      "license_id": "LIC-001",
+      "scenario": "allowRedistribution=falseで許諾済モデル利用に必要な限度のデータ複製",
+      "expected_candidate": "再配布に該当しない。一般ダウンロード提供は別評価。",
+      "source": "第1条(k)、第2条(a)(1)",
+      "status": "desk_review_candidate"
+    },
+    {
+      "id": "VRM-VN3-006",
+      "license_id": "LIC-001",
+      "scenario": "modification=prohibitedで許諾権利行使に必要な技術的変更のみ",
+      "expected_candidate": "第2条(a)(7)に該当すれば改変作品データ作成ではない。実際の必要性を確認。",
+      "source": "第2条(a)(7)、meta.modification",
+      "status": "desk_review_candidate"
+    },
+    {
+      "id": "VRM-VN3-007",
+      "license_id": "LIC-001",
+      "scenario": "allowRedistribution=falseかつmodification=allowModificationRedistributionで改変VRM配布",
+      "expected_candidate": "原素材と改変物の再配布許可を独立に評価。第3条(b)の改変者条件・その他条件が必要。",
+      "source": "第2条(a)(1)A/D、第3条(b)、meta",
+      "status": "desk_review_candidate"
+    },
+    {
+      "id": "VRM-VN3-008",
+      "license_id": "LIC-001",
+      "scenario": "許諾済み改変VRMを原条件より緩い許諾にして再配布",
+      "expected_candidate": "第3条(b)(2)条件未充足。単純なSA互換リストは使わず、適用行為・条件を比較。",
+      "source": "第3条(b)(1)–(3)",
+      "status": "desk_review_candidate"
+    },
+    {
+      "id": "VRM-VN3-009",
+      "license_id": "LIC-001",
+      "scenario": "otherLicenseUrl記載あり、取得不能",
+      "expected_candidate": "追加条件を未確認として記録。取得したmetaだけで全条件クリアとしない。設定漏れとは別。",
+      "source": "第1条(h)、第2条(a)(4)、meta.otherLicenseUrl",
+      "status": "desk_review_candidate"
+    },
+    {
+      "id": "VRM-VN3-010",
+      "license_id": "LIC-002",
+      "scenario": "ひな形にA〜Wの複数選択肢のみ、実際に選択された規約なし",
+      "expected_candidate": "素材の許諾を確定できない。記述例や未選択欄を適用値として扱わない。",
+      "source": "公式公開書式、個別条件2、基本条項第2条",
+      "status": "desk_review_candidate"
+    },
+    {
+      "id": "VRM-VN3-011",
+      "license_id": "LIC-002",
+      "scenario": "Aは非営利有償可、法人Bは不可、法人が原価補填目的",
+      "expected_candidate": "Bにより当該主体の利用不可。目的と主体の条件は別。",
+      "source": "基本条項第1条、個別条件2(1)",
+      "status": "desk_review_candidate"
+    },
+    {
+      "id": "VRM-VN3-012",
+      "license_id": "LIC-002",
+      "scenario": "Cは自己アップロード可、Eは第三者利用不可、サービス内一般公開を希望",
+      "expected_candidate": "自己利用アップロードの許諾のみで第三者利用を認めない。C/Eとサービス条件を別評価。",
+      "source": "基本条項第2条4項、個別条件2(2)",
+      "status": "desk_review_candidate"
+    },
+    {
+      "id": "VRM-VN3-013",
+      "license_id": "LIC-002",
+      "scenario": "I調整可、J改変不可、K他モデルへの転用不可",
+      "expected_candidate": "必要最小限の調整と外観維持の変換等のみ許諾範囲。一般改変とパーツ転用は区別。",
+      "source": "基本条項第1条、個別条件2(4)",
+      "status": "desk_review_candidate"
+    },
+    {
+      "id": "VRM-VN3-014",
+      "license_id": "LIC-002",
+      "scenario": "Lユーザー間委託のみ、委託先の正規取得資格不明",
+      "expected_candidate": "許諾資格確認と委託目的外使用の制限が必要。自動許可しない。",
+      "source": "基本条項第2条5項、個別条件2(4)L",
+      "status": "desk_review_candidate"
+    },
+    {
+      "id": "VRM-VN3-015",
+      "license_id": "LIC-002",
+      "scenario": "Nは無償・ユーザー間配布のみ、正規ユーザーでない第三者に無償提供",
+      "expected_candidate": "無償条件だけを満たしても対象資格の条件未充足。",
+      "source": "個別条件2(5)N",
+      "status": "desk_review_candidate"
+    },
+    {
+      "id": "VRM-VN3-016",
+      "license_id": "LIC-002",
+      "scenario": "Rソフト組込可、配布パッケージから容易にモデル取り出し可能",
+      "expected_candidate": "Rに含まれる組込配布条件を確認。一般的な配布許可と扱わない。",
+      "source": "個別条件2(6)R",
+      "status": "desk_review_candidate"
+    },
+    {
+      "id": "VRM-VN3-017",
+      "license_id": "LIC-002",
+      "scenario": "Sメッシュ流用の衣装は作成不可、T規格準拠流用なしなら目的別配布可",
+      "expected_candidate": "S/Tを分離し、素材の実際の流用・派生関係を確認。",
+      "source": "個別条件2(7)S/T",
+      "status": "desk_review_candidate"
+    },
+    {
+      "id": "VRM-VN3-018",
+      "license_id": "LIC-002",
+      "scenario": "Vは表示を希望するが必須ではない。クレジットなし",
+      "expected_candidate": "必須義務違反と判定しない。特記事項や別の適用条件がない前提。",
+      "source": "個別条件2(8)V",
+      "status": "desk_review_candidate"
+    },
+    {
+      "id": "VRM-VN3-019",
+      "license_id": "LIC-002",
+      "scenario": "一般条件で改変許可、X特記事項で特定範囲のAI学習を禁止",
+      "expected_candidate": "同じ規約内部の優先関係を確認し、Xに該当する範囲で制限。別契約の条件は別途評価。",
+      "source": "基本条項第2条2項・6項、個別条件3",
+      "status": "desk_review_candidate"
+    },
+    {
+      "id": "VRM-VN3-020",
+      "license_id": "LIC-002",
+      "scenario": "VN3本文のみでAI利用に関する個別条件・特記事項がなく、学習と生成を希望",
+      "expected_candidate": "テンプレートだけで一律のAI可否を確定しない。用途、該当する契約条件、法定例外、権利者の指示を確認。",
+      "source": "基本条項第2条6項、公式FAQ『生成AIへの利用』",
+      "status": "desk_review_candidate"
+    },
+    {
+      "id": "VRM-VN3-021",
+      "license_id": "LIC-002",
+      "scenario": "期間A/Bで正式な変更通知、効力発生日・利用・終了指示の証拠に差がある",
+      "expected_candidate": "契約上のA（指示と終了）・B（周知、効力発生日後の利用）を区別し、変更の有効性・適用時点を個別確認。",
+      "source": "個別条件7 A/B",
+      "status": "desk_review_candidate"
+    },
+    {
+      "id": "VRM-VN3-022",
+      "license_id": "LIC-002",
+      "scenario": "期間Cとされる規約に簡易一覧と詳細本文の扱いに差がある",
+      "expected_candidate": "契約本文を確認し、特記事項・該当版・実際のデータ更新を照合。簡易表だけで条件変更に同意済みとしない。",
+      "source": "個別条件7 C、簡易一覧",
+      "status": "desk_review_candidate"
+    },
+    {
+      "id": "VRM-VN3-023",
+      "license_id": "LIC-002",
+      "scenario": "一部のOSSソフトウェアに別ライセンスが適用され、VN3条件と抵触",
+      "expected_candidate": "抵触範囲のOSS等のライセンス優先を基本条項に従い確認。全モデルをOSS扱いしない。",
+      "source": "基本条項第4条2項",
+      "status": "desk_review_candidate"
+    }
+  ],
+  "formal_status": {
+    "requirements_changed": false,
+    "catalog_adopted": false,
+    "dataset_changed": false,
+    "implementation_changed": false,
+    "independent_review": false,
+    "blind_ai_test": false,
+    "rule_execution": false,
+    "ev_pass_fail": "not_determined",
+    "accuracy": "not_measured"
+  },
+  "next": "REQ-03-D: 実在する素材・モデルの具体的組み合わせと、条件の適用対象・派生関係・競合の検証。未確認の原文転載可否・ジェネレータ出力版・契約固有の効力は後続確認。"
+}

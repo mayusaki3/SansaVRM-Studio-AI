@@ -1,0 +1,334 @@
+{
+  "work_item": "REQ-03-D",
+  "review_date": "2026-12-27",
+  "status": "desk_review_completed_with_open_items",
+  "repository_base": "050a3819f82e519fdf210522fffd5e981f82d1fb",
+  "method": "ChatGPTによる公表一次資料・固定ツリー参照の机上評価。実在する対象での仮想操作。法的適用判断・正式試験・AI精度評価ではない。",
+  "scope_limits": [
+    "各ケースは記載された適用条件、正当な権限、法定例外や別許諾がない前提での条件確認。実際の法的適用・正規購入・契約版の確認は別途必要。",
+    "原データ、画像、重みを取得・加工・生成・学習・再配布していない。公開ページの参照情報のみ保持。",
+    "候補ケースは正式テスト/期待結果ではなく独立レビュー未実施。EV-01〜10合否未判定。",
+    "本文を取得できない場合もメタデータのみで許可を確定しない。"
+  ],
+  "sources": [
+    {
+      "id": "LIC-013",
+      "name": "VRoid AvatarSample_A",
+      "references": [
+        "https://vroid.pixiv.help/hc/ja/articles/4402394424089",
+        "https://hub.vroid.com/characters/2843975675147313744/models/5644550979324015604"
+      ],
+      "version": "公開条件 2024-12-26更新",
+      "scope": "公式記事のサンプルモデル利用条件・禁止行為・配布先",
+      "limits": "モデルファイル、VRMメタ、取得時同意、Hub/Studio規約全文は未確認。CC0の禁止は記事記載のライセンス設定に関するものであり、VRM 1.0のフィールド名とはみなさない。"
+    },
+    {
+      "id": "LIC-010",
+      "name": "Poly Haven Wooden Planks",
+      "references": [
+        "https://polyhaven.com/a/wooden_planks",
+        "https://polyhaven.com/ja/license"
+      ],
+      "version": "閲覧時点の公開ページ",
+      "scope": "個別テクスチャのCC0表示及びサイトのアセット許諾",
+      "limits": "原データ未取得、版・ハッシュ未固定。Webサイトのその他のコンテンツ・アクセス条件と区別。"
+    },
+    {
+      "id": "LIC-016",
+      "name": "STUDiO iNoRi 水中グローブ (Water Gloves)",
+      "references": [
+        "https://booth.pm/ja/items/7329599",
+        "https://inori52hz.booth.pm/items/8220941"
+      ],
+      "version": "商品更新履歴 full_pack_1.4 (2026-05-23)、公開規約 version 1.0 (2026-05-09)",
+      "scope": "商品ページから公開規約への明示参照、利用可能範囲・商用利用・禁止事項・AI利用・FAQ",
+      "limits": "購入・商品同梱規約・個別VN3 PDF・素材版・実ファイル未確認。対応アバター、lilToon等の別依存物も権利/技術条件の別対象。"
+    },
+    {
+      "id": "LIC-021",
+      "name": "SDXL 1.0 base",
+      "references": [
+        "https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0/tree/607d290d48f005b7b5a6728d4787fd9d56f5d182",
+        "https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0/blob/607d290d48f005b7b5a6728d4787fd9d56f5d182/LICENSE.md",
+        "https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0/blob/refs%2Fpr%2F239/LICENSE.md"
+      ],
+      "revision": "607d290d48f005b7b5a6728d4787fd9d56f5d182",
+      "display_license": "openrail++",
+      "license_sha256_displayed": "19b6998b569b53ac1fc2158a8a3202c8699a9a4605b47075715d9c96be7fb6d0",
+      "scope": "固定ツリーの重み/ライセンス存在を確認。補助参照の2023-07-26 CreativeML Open RAIL++-M License Section I Definitions、Section III paragraphs 4–6、Attachment A",
+      "limits": "固定版LICENSE全文はXet表示制約により取得不可。補助参照はPRリビジョンで固定版とバイト同一性未照合、ハッシュはサイト表示値で独立算出なし。重み・学習素材未取得。"
+    },
+    {
+      "id": "LIC-022",
+      "name": "judgeou/doft-lora-collection",
+      "references": [
+        "https://huggingface.co/judgeou/doft-lora-collection/tree/438cb41393a144f6263835d4be7810ee1512bd25",
+        "https://huggingface.co/judgeou/doft-lora-collection/tree/main"
+      ],
+      "revision": "438cb41393a144f6263835d4be7810ee1512bd25",
+      "display_license": "cc-by-nc-sa-4.0",
+      "scope": "初回固定版とmain表示の差",
+      "limits": "初回版はREADME/.gitattributesのみ。mainにはOFT名の複数重みがあるが個々の方式・版・権利の確認は未実施。現時点でLoRA組合せの実体証拠に採用しない。"
+    },
+    {
+      "id": "LIC-023",
+      "name": "ostris/sdxl-sd1-vae-lora",
+      "references": [
+        "https://huggingface.co/ostris/sdxl-sd1-vae-lora/tree/4f5bf8156edb9e2e3e39ac65cbb16b7b4e928949",
+        "https://huggingface.co/ostris/sdxl-sd1-vae-lora",
+        "https://huggingface.co/ostris/sdxl-sd1-vae-lora/blob/main/sdxl-sd1-vae-lora.safetensors",
+        "https://www.apache.org/licenses/LICENSE-2.0"
+      ],
+      "revision": "4f5bf8156edb9e2e3e39ac65cbb16b7b4e928949",
+      "display_license": "apache-2.0",
+      "weight_file": "sdxl-sd1-vae-lora.safetensors",
+      "weight_size_displayed": "245 MB",
+      "weight_sha256_displayed_main": "c10e5d858b39597d3eb9ca7f978106b7a9ad835e9cca84d5875749a376d9ea82",
+      "scope": "固定ツリーに実重みファイル掲載、Apache-2.0表示、モデルカードのSDXL依存・SD1/2 VAE推奨、Apache正式本文 §§1–4,6–7",
+      "limits": "固定ファイルの直接表示・README原ファイル取得は失敗。main掲載ハッシュは固定版と未比較。別LICENSE本文なし、宣言の権限、学習・派生元の条件、追加VAEの適用条件、互換性は未検証。"
+    },
+    {
+      "id": "LIC-019",
+      "name": "FLUX [dev]",
+      "references": [
+        "https://bfl.ai/legal/non-commercial-license-terms"
+      ],
+      "version": "v2.0 2025-11-25",
+      "scope": "冒頭（対象モデルと別ライセンス）、§1(a–d), §2(a–e), §3, §4(a,d), §9",
+      "limits": "特定取得済み重みに適用される版、個別商用契約、§2(d)と§4(a)の商用出力/生成データの関係は未確定。"
+    },
+    {
+      "id": "LIC-020",
+      "name": "FLUX.1 Canny [dev] LoRA",
+      "references": [
+        "https://bfl.ai/legal/non-commercial-license-terms",
+        "https://github.com/black-forest-labs/flux"
+      ],
+      "version": "LIC-019 v2.0 の対象リスト",
+      "scope": "LIC-019冒頭の対象モデルとして明示",
+      "limits": "固定重み・取得時ライセンス・技術依存の実体確認未実施。公式リポジトリのコードライセンスを重みに流用しない。"
+    }
+  ],
+  "cases": [
+    {
+      "id": "MIX-001",
+      "source_ids": [
+        "LIC-013",
+        "LIC-010"
+      ],
+      "scenario": "別々のキャラクターと床材を同じシーンに配置。",
+      "expected_observation": "各パーツとシーン操作ごとに対象条件を確認。木材のCC0はキャラクターの制約を消さない。",
+      "dimensions": "独立構成/組立、素材の範囲",
+      "basis": "VRoid公式利用条件・禁止行為、Poly Haven個別ページと許諾",
+      "category": "scope_separation",
+      "status": "desk_review_only"
+    },
+    {
+      "id": "MIX-002",
+      "source_ids": [
+        "LIC-013",
+        "LIC-010"
+      ],
+      "scenario": "CC0テクスチャを加工してサンプル由来のキャラクターに統合し、派生VRM全体に著作権放棄設定を付す。",
+      "expected_observation": "公開条件が適用される前提では当該設定は禁止。適用対象の全条件を満たす別設定を検討する。VRM版の実設定方式は未確認。",
+      "dimensions": "素材転用/派生/配布、設定操作",
+      "basis": "VRoid禁止行為、Poly Haven許諾",
+      "category": "explicit_condition",
+      "status": "desk_review_only"
+    },
+    {
+      "id": "MIX-003",
+      "source_ids": [
+        "LIC-013",
+        "LIC-010"
+      ],
+      "scenario": "サンプルを共通テンプレートとしてキャラクター作成サービスに組み込む。",
+      "expected_observation": "公表禁止に該当するサービス利用なら拒否対象。通常のVRM利用・利用者持込時の該当性は別判断。",
+      "dimensions": "サービス目的/主体/組込みと形式対応の区別",
+      "basis": "VRoid禁止行為",
+      "category": "conditional_prohibition",
+      "status": "desk_review_only"
+    },
+    {
+      "id": "MIX-004",
+      "source_ids": [
+        "LIC-013",
+        "LIC-010"
+      ],
+      "scenario": "サンプルを削除し、独立するCC0床材のみを残した新出力を作る。",
+      "expected_observation": "旧サンプルの派生・契約条件が新出力に残らない場合、現在の適用対象から除外。履歴は保持。",
+      "dimensions": "参照解除と派生残存の区別",
+      "basis": "VRoid禁止行為、REQ-PROV-004",
+      "category": "reevaluation",
+      "status": "desk_review_only"
+    },
+    {
+      "id": "MIX-005",
+      "source_ids": [
+        "LIC-013",
+        "LIC-010"
+      ],
+      "scenario": "元モデルの参照だけを外し、サンプル由来テクスチャが成果物内に残る。",
+      "expected_observation": "素材削除だけで条件を解除しない。残存する適用対象を再評価し、判断不能は根拠付き確認へ。",
+      "dimensions": "実体残存と派生経路",
+      "basis": "VRoid禁止行為、REQ-PROV-004",
+      "category": "reevaluation",
+      "status": "desk_review_only"
+    },
+    {
+      "id": "MIX-006",
+      "source_ids": [
+        "LIC-016",
+        "LIC-021"
+      ],
+      "scenario": "正規購入者が撮影した画像をSDXLでレタッチする（依存アバターも当該操作可と仮定）。",
+      "expected_observation": "公開素材規約のAI加工条件上は許可。モデル・依存物・利用場所の条件は別途確認し、全体許可は未確定。",
+      "dimensions": "撮影物の推論入力と原素材の区別",
+      "basis": "iNoRi AI利用（許可）、SDXL補助参照 §5–6",
+      "category": "partial_permission",
+      "status": "desk_review_only"
+    },
+    {
+      "id": "MIX-007",
+      "source_ids": [
+        "LIC-016",
+        "LIC-021"
+      ],
+      "scenario": "原素材・撮影物をデータセットに登録し、追加学習に利用。",
+      "expected_observation": "公開規約が適用される前提で学習・データセット化の明示禁止を機能条件として確認。AIモデルの許諾があっても上書き不可。",
+      "dimensions": "学習入力/データセット/チェックポイント",
+      "basis": "iNoRi AI利用（禁止）",
+      "category": "explicit_prohibition",
+      "status": "desk_review_only"
+    },
+    {
+      "id": "MIX-008",
+      "source_ids": [
+        "LIC-016",
+        "LIC-021"
+      ],
+      "scenario": "撮影物から当該素材に類似する3D素材を再現する目的で生成する。",
+      "expected_observation": "公開規約上の再現・模倣目的の禁止を確認。一般画像加工の許可を類似素材生成に拡張しない。目的・出力種別不明は要判断。",
+      "dimensions": "目的/出力媒体/用途の切分け",
+      "basis": "iNoRi AI利用（禁止）",
+      "category": "conditional_prohibition",
+      "status": "desk_review_only"
+    },
+    {
+      "id": "MIX-009",
+      "source_ids": [
+        "LIC-016",
+        "LIC-021"
+      ],
+      "scenario": "画像レタッチ後にSNSへ掲載するケースと、素材の一部を含む改変データを販売するケースを比較。",
+      "expected_observation": "SNS掲載と素材を含む販売は別条件。前者も目的・条件・他の権利を確認し、後者は公開規約上の禁止を確認。問い合わせが必要な商用形態との境界は個別確認。",
+      "dimensions": "出力媒体/配布物/商用目的/努力要請",
+      "basis": "iNoRi ファン作品・禁止事項・商用利用・クレジット",
+      "category": "publication_scope",
+      "status": "desk_review_only"
+    },
+    {
+      "id": "MIX-010",
+      "source_ids": [
+        "LIC-021",
+        "LIC-023"
+      ],
+      "scenario": "別ファイルのSDXL及びLoRAを推論時にロードする。",
+      "expected_observation": "各モデル・依存VAEの適用条件を確認する。ライセンス表示が異なる事実だけで併用を禁止又は許可しない。技術動作も未確認。",
+      "dimensions": "実行時依存と法的派生関係の分離",
+      "basis": "固定ツリー、LoRAモデルカード、SDXL補助参照 §5、Apache §§1–3",
+      "category": "insufficient_evidence",
+      "status": "desk_review_only"
+    },
+    {
+      "id": "MIX-011",
+      "source_ids": [
+        "LIC-021",
+        "LIC-023"
+      ],
+      "scenario": "重みを統合し、単一重みをApache-2.0のみとして配布する。",
+      "expected_observation": "補助参照のSDXL条件が適用され、派生モデルに該当するなら原使用制限・規約同梱等が必要。Apache宣言のみで除去できない。固定版全文/配布者権限/VAEの条件は未確認。",
+      "dimensions": "重みの改変・統合/再配布/許諾の整合",
+      "basis": "SDXL補助参照 §4–5、Apache §4",
+      "category": "conditional_conflict",
+      "status": "desk_review_only"
+    },
+    {
+      "id": "MIX-012",
+      "source_ids": [
+        "LIC-021",
+        "LIC-023"
+      ],
+      "scenario": "同じモデルセットでホスト/API提供、生成画像のみの公開、重み配布を比較。",
+      "expected_observation": "補助参照のSDXL条件ではホスト/APIもモデル配布に含まれる。画像公開は出力条件を評価し、重み配布条件を画像へ機械的に転写しない。",
+      "dimensions": "ホストサービス/出力/モデルの各対象",
+      "basis": "SDXL補助参照 Definitions, §4–6、Apache §4",
+      "category": "scope_separation",
+      "status": "desk_review_only"
+    },
+    {
+      "id": "MIX-013",
+      "source_ids": [
+        "LIC-021",
+        "LIC-022"
+      ],
+      "scenario": "初回コミットをウェイトとしてロード対象に登録。",
+      "expected_observation": "初回版には重みなし。実体確認不足として登録候補の根拠を訂正。mainのOFT候補は未採用。",
+      "dimensions": "固定リビジョン/実体と宣言の対応",
+      "basis": "両ツリーのファイル一覧",
+      "category": "missing_artifact",
+      "status": "desk_review_only"
+    },
+    {
+      "id": "MIX-014",
+      "source_ids": [
+        "LIC-019",
+        "LIC-020"
+      ],
+      "scenario": "FLUX [dev] v2.0対象のベース・LoRAを個人研究で併用するケースと収益業務で稼働させるケース。",
+      "expected_observation": "前者は非商用/非本番定義と他条件を確認。後者は当該版のモデル使用の許諾範囲外。別の有効な契約がなければモデル使用を許可しない。",
+      "dimensions": "モデル利用主体・直接/間接対価・本番利用",
+      "basis": "BFL v2.0 冒頭、§1(c), §2(a–b), §4(a)",
+      "category": "conditional_prohibition",
+      "status": "desk_review_only"
+    },
+    {
+      "id": "MIX-015",
+      "source_ids": [
+        "LIC-019",
+        "LIC-016"
+      ],
+      "scenario": "非商用実験で許可された撮影物を加工し、結果を個人間で表示する場合にフィルタなし・事前レビューなし。",
+      "expected_observation": "素材の画像加工許可だけではモデル条件を満たさない。適用版§2(e)のフィルタ又は所定の事前レビューと、法令上必要なAI表示を評価。",
+      "dimensions": "代替義務、非公開表示も対象",
+      "basis": "BFL §2(e)、iNoRi AI利用",
+      "category": "unmet_obligation",
+      "status": "desk_review_only"
+    },
+    {
+      "id": "MIX-016",
+      "source_ids": [
+        "LIC-019",
+        "LIC-016"
+      ],
+      "scenario": "非商用実験で作った画像を収益に用いる、又は競合モデルの学習に使う。",
+      "expected_observation": "§2(d)の出力の商用許可に明示禁止の留保があり、§4(a)は生成データにも商用/本番禁止の文言を含む。個々の用途・版・適用範囲を照会し商用可否を断定しない。競合モデルの学習等は§2(d)の禁止、素材側にも学習禁止。",
+      "dimensions": "出力の利用とモデル稼働、契約内の例外/競合",
+      "basis": "BFL §1(c–d), §2(d), §4(a)、iNoRi AI利用",
+      "category": "interpretation_required",
+      "status": "desk_review_only"
+    }
+  ],
+  "observations": [
+    "REQ-POLICY-008～013：機能禁止とコンテンツ/公開/契約条件を分離。適用される明示的機能禁止はすべての経路で拒否、未設定の判断は許諾取得でない。",
+    "REQ-PROV-001～006：参照・組立・加工・学習・重み依存・統合・出力の関係と、適用される許諾の範囲を別管理。来歴だけで全条件の継承を自動決定しない。",
+    "REQ-RIGHTS-001～007：利用可能性と権利侵害可能性を区別。個別根拠、別許諾の有効性、残存した不明点を確認する。未解決チェック項目は既存要件による公開保留。",
+    "REQ-LICENSE-001～007：条件変更と元版の追跡、取得時・利用時の効力を区別。複数対象・条件を再評価。",
+    "契約内部の優先・代替・例外と、独立素材の各条件のANDを区別。適用版・対象不明、相反条件、証拠不足は未確定として記録する。"
+  ],
+  "next": [
+    "REQ-04で残存要件・正式な採用方針を決定する。",
+    "固定版SDXL LICENSEおよびLoRAの対象・依存・権限・技術動作、実素材のメタ・個別VN3正文/購入時許諾、BFL v2.0の出力条項解釈と個別モデル版を確認する。",
+    "正式なデータ構造・試験仕様・実装は後続工程。"
+  ]
+}
